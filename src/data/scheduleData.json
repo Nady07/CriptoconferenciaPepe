@@ -1,0 +1,110 @@
+{
+  "schedule": [
+    {
+      "day": "VIERNES 6 DE DICIEMBRE",
+      "date": "6 de Diciembre 2025",
+      "activities": [
+        {
+          "time": "14:30",
+          "category": "Registro",
+          "title": "Acreditación de entradas",
+          "type": "Registro",
+          "icon": "bx bx-user-check"
+        },
+        {
+          "time": "15:00",
+          "category": "Inauguración",
+          "title": "Apertura de la cripto conferencia",
+          "speaker": "Alison Berbetty",
+          "type": "Inauguración",
+          "icon": "bx bx-microphone"
+        },
+        {
+          "time": "15:15",
+          "category": "Conferencia",
+          "title": "Adopción empresarial de bitcoin",
+          "speaker": "Leopoldo Bebchuk – Jefe de producto de MicroStrategy",
+          "type": "Conferencia",
+          "icon": "bx bx-trending-up"
+        },
+        {
+          "time": "15:45",
+          "category": "Conferencia",
+          "title": "Tokenización",
+          "speaker": "Huascar Miranda – Gerente de Blockchain Consultora",
+          "type": "Conferencia",
+          "icon": "bx bx-coin"
+        },
+        {
+          "time": "16:15",
+          "category": "Panel",
+          "title": "Panel: Ecosistema Boliviano de blockchain y cripto",
+          "speaker": "Huascar Miranda, Gabriela Melendres, Fritz Reckling, Cecilia Contreras",
+          "type": "Panel",
+          "icon": "bx bx-group"
+        },
+        {
+          "time": "16:45",
+          "category": "Conferencia",
+          "title": "Charla: Cómo progresar con cripto en tiempos de crisis",
+          "speaker": "Pedro Rey – CriptoEducador",
+          "type": "Conferencia",
+          "icon": "bx bx-chart"
+        },
+        {
+          "time": "17:15",
+          "category": "Networking",
+          "title": "COFFEE BREAK Y NETWORKING",
+          "type": "Networking",
+          "icon": "bx bx-coffee"
+        },
+        {
+          "time": "17:30",
+          "category": "Panel",
+          "title": "Panel: Regulación y desafíos para la adopción",
+          "speaker": "Ph.D.c. F. Fabian Espinoza, Mtr Wilson Veliz, Economista Wilbur Brun",
+          "type": "Panel",
+          "icon": "bx bx-balance"
+        },
+        {
+          "time": "18:00",
+          "category": "Conferencia",
+          "title": "Charla sobre Meru APP",
+          "speaker": "Carlos Neira – CoFounder Meru",
+          "type": "Conferencia",
+          "icon": "bx bx-mobile"
+        },
+        {
+          "time": "18:30",
+          "category": "Panel",
+          "title": "Panel: Actualidad y proyección a futuro",
+          "speaker": "Samuel Doria Medina, Regulador invitado",
+          "type": "Panel",
+          "icon": "bx bx-globe"
+        },
+        {
+          "time": "19:00",
+          "category": "Conferencia",
+          "title": "Bitget exchange y P2P",
+          "speaker": "Representante de Bitget Exchange",
+          "type": "Conferencia",
+          "icon": "bx bx-transfer"
+        },
+        {
+          "time": "19:30",
+          "category": "Panel",
+          "title": "Panel de expositores",
+          "type": "Panel",
+          "icon": "bx bx-user-voice"
+        },
+        {
+          "time": "20:00",
+          "category": "Clausura",
+          "title": "Cierre del evento a cargo de organizadores",
+          "type": "Clausura",
+          "icon": "bx bx-flag"
+        }
+      ]
+    }
+  ]
+}

@@ -1,44 +1,9 @@
 import { useState } from 'react';
-
-interface Activity {
-  time: string;
-  category: string;
-  title: string;
-  speaker?: string;
-  type: string;
-  icon: string;
-}
-
-interface ScheduleDay {
-  day: string;
-  date: string;
-  activities: Activity[];
-}
-
-const schedule: ScheduleDay[] = [
-  {
-    day: "VIERNES 6 DE DICIEMBRE",
-    date: "6 de Diciembre 2025",
-    activities: [
-      { time: "14:30", category: "Registro", title: "Acreditación de entradas", type: "Registro", icon: "bx bx-user-check" },
-      { time: "15:00", category: "Inauguración", title: "Apertura de la cripto conferencia", speaker: "Alison Berbetty", type: "Inauguración", icon: "bx bx-microphone" },
-      { time: "15:15", category: "Conferencia", title: "Adopción empresarial de bitcoin", speaker: "Leopoldo Bebchuk – Jefe de producto de MicroStrategy", type: "Conferencia", icon: "bx bx-trending-up" },
-      { time: "15:45", category: "Conferencia", title: "Tokenización", speaker: "Huascar Miranda – Gerente de Blockchain Consultora", type: "Conferencia", icon: "bx bx-coin" },
-      { time: "16:15", category: "Panel", title: "Panel: Ecosistema Boliviano de blockchain y cripto", speaker: "Huascar Miranda, Gabriela Melendres, Fritz Reckling, Cecilia Contreras", type: "Panel", icon: "bx bx-group" },
-      { time: "16:45", category: "Conferencia", title: "Charla: Cómo progresar con cripto en tiempos de crisis", speaker: "Pedro Rey – CriptoEducador", type: "Conferencia", icon: "bx bx-chart" },
-      { time: "17:15", category: "Networking", title: "COFFEE BREAK Y NETWORKING", type: "Networking", icon: "bx bx-coffee" },
-      { time: "17:30", category: "Panel", title: "Panel: Regulación y desafíos para la adopción", speaker: "Ph.D.c. F. Fabian Espinoza, Mtr Wilson Veliz, Economista Wilbur Brun", type: "Panel", icon: "bx bx-balance" },
-      { time: "18:00", category: "Conferencia", title: "Charla sobre Meru APP", speaker: "Carlos Neira – CoFounder Meru", type: "Conferencia", icon: "bx bx-mobile" },
-      { time: "18:30", category: "Panel", title: "Panel: Actualidad y proyección a futuro", speaker: "Samuel Doria Medina, Regulador invitado", type: "Panel", icon: "bx bx-globe" },
-      { time: "19:00", category: "Conferencia", title: "Bitget exchange y P2P", speaker: "Representante de Bitget Exchange", type: "Conferencia", icon: "bx bx-transfer" },
-      { time: "19:30", category: "Panel", title: "Panel de expositores", type: "Panel", icon: "bx bx-user-voice" },
-      { time: "20:00", category: "Clausura", title: "Cierre del evento a cargo de organizadores", type: "Clausura", icon: "bx bx-flag" },
-    ],
-  },
-];
+import { Activity, ScheduleDay } from '../types/scheduleData';
+import scheduleData from '../data/scheduleData.json';
 
 const EventSchedule = () => {
-  const currentSchedule = schedule[0];
+  const currentSchedule: ScheduleDay = scheduleData.schedule[0];
   const [activeSession, setActiveSession] = useState<'morning' | 'afternoon'>('morning');
   
   if (!currentSchedule) {
@@ -104,7 +69,6 @@ const EventSchedule = () => {
   // Componente para renderizar una actividad
   const ActivityItem = ({ activity, idx }: { activity: Activity, idx: number }) => (
     <div 
-      key={idx} 
       className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/30 transition-all duration-200 hover:transform hover:scale-[1.01] backdrop-blur-sm"
     >
       <div className="space-y-2">
@@ -147,7 +111,7 @@ const EventSchedule = () => {
       <div className="bg-[#141427] rounded-xl p-1 flex border border-[#373C84]">
         <button
           onClick={() => setActiveSession('morning')}
-          className={`px-2 py-2 rounded-lg font-medium transition-all duration-200 ${
+          className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
             activeSession === 'morning'
               ? 'bg-[#1753e2] text-white shadow-lg'
               : 'text-[#6769ac] hover:text-white'
@@ -157,13 +121,13 @@ const EventSchedule = () => {
         </button>
         <button
           onClick={() => setActiveSession('afternoon')}
-          className={`px-2 py-2 rounded-lg font-medium transition-all duration-200 ${
+          className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
             activeSession === 'afternoon'
               ? 'bg-[#1753e2] text-white shadow-lg'
               : 'text-[#6769ac] hover:text-white'
           }`}
         >
-           Sala de talleres
+          Sala de talleres
         </button>
       </div>
     </div>
@@ -182,11 +146,10 @@ const EventSchedule = () => {
             <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
           </div>
           
-
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
+            Cronograma del Evento
+          </h2>
           
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
-                       Cronograma del Evento
-        </h2>
           <div className="flex items-center justify-center gap-4 text-sm text-[#6769ac]">
             <div className="flex items-center gap-1">
               <i className="bx bx-calendar text-xs"></i>
@@ -204,7 +167,7 @@ const EventSchedule = () => {
         <SessionSelector />
 
         {/* Vista de escritorio - dos columnas */}
-        <div className="hidden lg:grid grid-cols-2 gap-1">
+        <div className="hidden lg:grid grid-cols-2 gap-4">
           {/* Columna izquierda - Mañana */}
           <div className="flex-1">
             <div className="space-y-3 lg:pr-4">

@@ -262,7 +262,7 @@ const Banner = () => {
           {/* Botones */}
           <div className="flex flex-col sm:flex-row gap-3 mb-6">
             <a
-              href="https://forms.gle/criptoregistro"
+              href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#2a2f6b] to-[#3a3f8a] text-white font-medium rounded-lg hover:scale-105 transition-transform duration-300"
