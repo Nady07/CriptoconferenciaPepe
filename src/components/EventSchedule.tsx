@@ -66,8 +66,8 @@ const EventSchedule = () => {
     </div>
   );
 
-  // Componente para renderizar una actividad
-  const ActivityItem = ({ activity, idx }: { activity: Activity, idx: number }) => (
+  // Componente para renderizar una actividad - CORREGIDO
+  const ActivityItem = ({ activity }: { activity: Activity }) => (
     <div 
       className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/30 transition-all duration-200 hover:transform hover:scale-[1.01] backdrop-blur-sm"
     >
@@ -172,7 +172,7 @@ const EventSchedule = () => {
           <div className="flex-1">
             <div className="space-y-3 lg:pr-4">
               {morningActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} idx={idx} />
+                <ActivityItem key={idx} activity={activity} />
               ))}
             </div>
           </div>
@@ -181,7 +181,7 @@ const EventSchedule = () => {
           <div className="flex-1">
             <div className="space-y-3 lg:pl-4">
               {afternoonActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} idx={idx} />
+                <ActivityItem key={idx} activity={activity} />
               ))}
             </div>
           </div>
@@ -192,7 +192,7 @@ const EventSchedule = () => {
           {activeSession === 'morning' && (
             <div className="space-y-3">
               {morningActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} idx={idx} />
+                <ActivityItem key={idx} activity={activity} />
               ))}
             </div>
           )}
@@ -200,7 +200,7 @@ const EventSchedule = () => {
           {activeSession === 'afternoon' && (
             <div className="space-y-3">
               {afternoonActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} idx={idx} />
+                <ActivityItem key={idx} activity={activity} />
               ))}
             </div>
           )}
