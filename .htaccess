@@ -1,0 +1,8 @@
+# Evita que se rompan las rutas de SPA
+RewriteEngine On
+RewriteBase /
+
+# Si no es un archivo ni un directorio, redirige a index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

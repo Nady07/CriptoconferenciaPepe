@@ -1,38 +1,155 @@
-# wtm
+# Criptoconferencia
 
+Criptoconferencia es un proyecto web desarrollado en **React + TypeScript** con **Tailwind CSS**, pensado para eventos relacionados con criptomonedas. Este README explica cómo instalar, usar y desplegar el proyecto paso a paso.
 
+---
 
+## 🔹 Requisitos
 
+Antes de empezar, asegúrate de tener instalado lo siguiente:
 
+- [Node.js](https://nodejs.org/) v18 o superior
+- [npm](https://www.npmjs.com/) (viene con Node.js)
+- Un servidor para desplegar los archivos (cPanel, Apache, Nginx, etc.)
 
+---
 
-https://feathericons.com/
+## 🔹 Instalación
 
-https://phosphoricons.com/
+1. **Clonar el repositorio**
 
+```bash
+git clone https://github.com/Pericena/criptoconferencia.git
+```
 
+2. **Entrar al directorio del proyecto**
 
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+```bash
+cd criptoconferencia
+```
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDAZSqUX9zl4qKKrjXuvNZNqwS0rxgEZR4",
-  authDomain: "spaceappssantacruz.firebaseapp.com",
-  projectId: "spaceappssantacruz",
-  storageBucket: "spaceappssantacruz.firebasestorage.app",
-  messagingSenderId: "113301895997",
-  appId: "1:113301895997:web:9811e9a52e68e9bd52e354",
-  measurementId: "G-77584GJEDE"
-};
+3. **Instalar dependencias**
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+```bash
+npm install
+```
 
+> ⚠️ Si no tienes Node.js instalado, descárgalo de [https://nodejs.org/](https://nodejs.org/).
 
-https://copilot.microsoft.com/labs/experiments/3d-generations/my-creations
+---
+
+## 🔹 Uso en desarrollo
+
+Para correr el proyecto localmente y ver los cambios en tiempo real:
+
+```bash
+npm run dev
+```
+
+- Esto ejecutará un **servidor de desarrollo** (Vite) en `http://localhost:5173` o el puerto que indique la terminal.
+- Abre tu navegador y verifica que la página cargue correctamente.
+- Cada cambio en los archivos se reflejará automáticamente gracias a **Hot Module Replacement** (HMR).
+
+---
+
+## 🔹 Construcción para producción
+
+Cuando quieras desplegar el proyecto en un servidor:
+
+1. **Construir el proyecto**
+
+```bash
+npm run build
+```
+
+- Esto generará una carpeta `dist/` con todos los archivos estáticos listos para producción.
+
+2. **Subir al servidor**
+
+- Sube todo el contenido de la carpeta `dist/` a la raíz de tu hosting o dominio.
+- Si usas **cPanel/Apache**, asegúrate de incluir un archivo `.htaccess` para que las rutas SPA funcionen correctamente:
+
+```apache
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+```
+
+---
+
+## 🔹 Estructura del proyecto
+
+```
+criptoconferencia/
+│
+├─ public/           # Archivos estáticos (logo, favicon, etc.)
+├─ src/
+│  ├─ components/    # Componentes React (Header, Footer, etc.)
+│  ├─ pages/         # Páginas principales (Home, Speakers, Eventos)
+│  ├─ App.tsx        # Configuración principal del enrutamiento
+│  ├─ index.tsx      # Entrada principal de React
+│  └─ styles/        # Tailwind y CSS adicional
+├─ package.json
+├─ tsconfig.json
+└─ README.md
+```
+
+---
+
+## 🔹 Uso de componentes
+
+- Cada componente está en `src/components/`.
+- Para **agregar o modificar un componente**:
+  1. Crear o editar el archivo dentro de `components/`.
+  2. Importarlo en la página o layout correspondiente.
+  3. Guardar y verificar en desarrollo (`npm run dev`).
+
+---
+
+## 🔹 Navegación SPA
+
+- Se usa **Wouter** para manejar rutas SPA (`/speakers`, `/eventos`, etc.).
+- Para que funcione correctamente en producción, **asegúrate de configurar `.htaccess`** como se indica arriba.
+
+---
+
+## 🔹 Scripts disponibles
+
+| Script             | Descripción |
+|-------------------|-------------|
+| `npm run dev`      | Corre el servidor de desarrollo local |
+| `npm run build`    | Construye el proyecto para producción |
+| `npm run preview`  | Previsualiza la build de producción |
+
+---
+
+## 🔹 Contribución
+
+Si quieres mejorar el proyecto:
+
+1. Haz un fork del repositorio.
+2. Crea una rama con tu feature:  
+   ```bash
+   git checkout -b feature/nombre-feature
+   ```
+3. Haz commit de tus cambios y push:  
+   ```bash
+   git commit -am "Descripción del cambio"
+   git push origin feature/nombre-feature
+   ```
+4. Abre un pull request en el repositorio original.
+
+---
+
+## 🔹 Contacto
+
+- **Desarrollador:** Luishiño Pericena  
+- **Correo:** tuemail@dominio.com  
+- **Repositorio:** [https://github.com/Pericena/criptoconferencia](https://github.com/Pericena/criptoconferencia)
+
+---
+
+> 🔹 Nota: Asegúrate de usar `npm run dev` para desarrollo y `npm run build` para producción. No subir directamente la carpeta `src/` al servidor. Solo la carpeta `dist/`.
