@@ -1,0 +1,101 @@
+{
+  "speakers": [
+    {
+      "id": 1,
+      "nombre": "Alison Berbetty",
+      "rol": "Presentadora",
+      "horario": "15:00",
+      "tipoEvento": "Inauguración",
+      "descripcion": "Apertura oficial de la cripto conferencia con bienvenida y presentación de la agenda.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M",
+      "redes": {
+        "twitter": "#",
+        "linkedin": "#"
+      }
+    },
+    {
+      "id": 2,
+      "nombre": "Leopoldo Bebchuk",
+      "rol": "Jefe de Producto",
+      "empresa": "MicroStrategy",
+      "horario": "15:15",
+      "tipoEvento": "Conferencia",
+      "descripcion": "Estrategias de adopción empresarial de Bitcoin y casos de éxito.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M",
+      "redes": {
+        "twitter": "#",
+        "linkedin": "#"
+      }
+    },
+    {
+      "id": 3,
+      "nombre": "Huascar Miranda",
+      "rol": "Gerente de Blockchain",
+      "empresa": "Consultora",
+      "horario": "15:45",
+      "tipoEvento": "Conferencia",
+      "descripcion": "Tokenización de activos reales: oportunidades y desafíos en Latinoamérica.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M",
+      "redes": {
+        "twitter": "#",
+        "linkedin": "#"
+      }
+    },
+    {
+      "id": 4,
+      "nombre": "Panel: Ecosistema Boliviano",
+      "rol": "Panelistas",
+      "horario": "16:15",
+      "tipoEvento": "Panel",
+      "descripcion": "Análisis del ecosistema blockchain y cripto en Bolivia.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M"
+    },
+    {
+      "id": 5,
+      "nombre": "Carlos Santos",
+      "rol": "CEO",
+      "empresa": "CryptoExchange",
+      "horario": "16:45",
+      "tipoEvento": "Conferencia",
+      "descripcion": "El futuro de los exchanges descentralizados y la seguridad en trading.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M",
+      "redes": {
+        "twitter": "#",
+        "linkedin": "#",
+        "web": "#"
+      }
+    },
+    {
+      "id": 6,
+      "nombre": "Marta Rodríguez",
+      "rol": "Especialista en DeFi",
+      "empresa": "DeFi Labs",
+      "horario": "17:30",
+      "tipoEvento": "Conferencia",
+      "descripcion": "Finanzas descentralizadas: oportunidades de inversión y riesgos.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M",
+      "redes": {
+        "twitter": "#",
+        "linkedin": "#"
+      }
+    },
+    {
+      "id": 7,
+      "nombre": "Redes y Contactos",
+      "rol": "Networking",
+      "horario": "18:15",
+      "tipoEvento": "Networking",
+      "descripcion": "Sesión de networking para conectar con profesionales del sector.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M"
+    },
+    {
+      "id": 8,
+      "nombre": "Clausura del Evento",
+      "rol": "Organizadores",
+      "horario": "19:00",
+      "tipoEvento": "Clausura",
+      "descripcion": "Cierre oficial del evento con resumen de conclusiones y próximos pasos.",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4D03AQE4rDddb-xcpA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1703227562644?e=2147483647&v=beta&t=wjbcaza2CLWVudob4eeOl_1n_ociNJpbj1uvIkTfI7M"
+    }
+  ]
+}
