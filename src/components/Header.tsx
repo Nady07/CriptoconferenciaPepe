@@ -5,7 +5,7 @@ const menuItems = [
   { label: "Inicio", path: "/", icon: "bx bx-home" },
   { label: "Cronograma", path: "#cronograma", icon: "bx bx-time" },
   { label: "Speakers", path: "/speakers", icon: "bx bx-user-check" },
-  { label: "Contacto", path: "/", icon: "bx bx-envelope" },
+  { label: "Organizadores", path: "#organizadores", icon: "bx bx-envelope" },
   {
     label: "Eventos",
     path: "/eventos",

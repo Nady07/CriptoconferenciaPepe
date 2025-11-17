@@ -149,15 +149,13 @@ const SpeakersPage = () => {
       
       {/* Banner principal */}
       <div className="text-center mb-10 relative z-10">
-        <div className="flex justify-center items-center mb-4">
-          <div className="bg-gradient-to-r from-[#8b5cf6] to-[#06b6d4] p-2 rounded-full">
-            <BitcoinIcon />
-          </div>
-        </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white drop-shadow-xl mb-3 tracking-tight">
-          <span className="bg-gradient-to-r from-[#8b5cf6] to-[#06b6d4] bg-clip-text text-transparent">
-            CryptoConferencia
-          </span>
+
+
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+           CryptoConferencia
+          </h2>
+
         </h1>
         <p className="text-white/70 max-w-3xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed">
           Conoce a nuestros destacados speakers y la agenda completa del evento. 

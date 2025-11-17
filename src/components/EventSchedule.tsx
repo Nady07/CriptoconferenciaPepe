@@ -204,14 +204,9 @@ const EventSchedule = () => {
         <SessionSelector />
 
         {/* Vista de escritorio - dos columnas */}
-        <div className="hidden lg:grid grid-cols-2 gap-8">
+        <div className="hidden lg:grid grid-cols-2 gap-1">
           {/* Columna izquierda - Mañana */}
           <div className="flex-1">
-            <div className="text-center mb-6">
-              <h3 className="text-lg font-bold text-[#1753e2] mb-1">SESIÓN DE LA MAÑANA</h3>
-              <div className="inline-block h-0.5 w-16 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full"></div>
-            </div>
-
             <div className="space-y-3 lg:pr-4">
               {morningActivities.map((activity, idx) => (
                 <ActivityItem key={idx} activity={activity} idx={idx} />
@@ -221,11 +216,6 @@ const EventSchedule = () => {
           
           {/* Columna derecha - Tarde */}
           <div className="flex-1">
-            <div className="text-center mb-6">
-              <h3 className="text-lg font-bold text-[#1753e2] mb-1">SESIÓN DE LA TARDE</h3>
-              <div className="inline-block h-0.5 w-16 bg-gradient-to-r from-[#6769ac] to-[#1753e2] rounded-full"></div>
-            </div>
-
             <div className="space-y-3 lg:pl-4">
               {afternoonActivities.map((activity, idx) => (
                 <ActivityItem key={idx} activity={activity} idx={idx} />

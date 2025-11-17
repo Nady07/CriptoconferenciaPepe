@@ -255,8 +255,8 @@ const Banner = () => {
 
           {/* Fechas */}
           <div className="mb-6">
-            <p className="text-base font-medium text-[#8b8df2] mb-1">30 de Noviembre 2025</p>
-            <p className="text-sm text-white/70">La Paz 6 de diciembre, campo ferial Chuquiago Marka</p>
+            <p className="text-base font-medium text-[#8b8df2] mb-1">La Paz 6 de diciembre</p>
+            <p className="text-sm text-white/70">Campo ferial Chuquiago Marka</p>
           </div>
 
           {/* Botones */}

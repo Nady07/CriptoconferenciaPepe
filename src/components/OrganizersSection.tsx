@@ -51,7 +51,7 @@ const BlockchainDecorations = () => (
 
 const OrganizersSection = () => {
   return (
-    <section className="relative bg-gradient-to-br from-[#0f0f23] to-[#1a1a3d] text-white py-12 px-4 sm:px-6 overflow-hidden">
+    <section id="organizadores" className="relative bg-gradient-to-br from-[#0f0f23] to-[#1a1a3d] text-white py-12 px-4 sm:px-6 overflow-hidden">
       <BlockchainDecorations />
       
       <div className="max-w-4xl mx-auto relative z-10">
@@ -102,9 +102,9 @@ const OrganizersSection = () => {
                     </svg>
                     
                     {/* Contenedor de foto circular */}
-                    <div className="absolute inset-3 rounded-full overflow-hidden border border-white/20 group-hover:border-[#1753e2] transition-all duration-300">
-                      <div className="w-full h-full bg-gradient-to-br from-[#1753e2] to-[#6769ac] flex items-center justify-center">
-                        <span className="text-white text-xs font-semibold">FOTO</span>
+                    <div className="absolute inset-3 rounded-full overflow-hidden border border-white/20 group-hover:border-[#f3f3f3] transition-all duration-300">
+                      <div className="w-full h-full bg-gradient-to-br from-[#ffffff] to-[#ffffff] flex items-center justify-center">
+                        <img src={organizador.foto} alt={organizador.nombre} />
                       </div>
                     </div>
                   </div>
