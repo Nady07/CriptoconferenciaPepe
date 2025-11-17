@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criptoconferencia - Santa Cruz de la Sierra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .speaker-card {
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .speaker-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      min-width: 80px;
+    }
+
+    .program-item {
+      border-left: 3px solid #3b82f6;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .program-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(5px);
+    }
+
+    .sponsor-logo {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .sponsor-logo:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .speaker-image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 3px solid #3b82f6;
+    }
+
+    .sponsor-image {
+      max-height: 60px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #3b82f6;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: #2563eb;
+      transform: translateY(-5px);
+    }
+
+    .swiper {
+      width: 100%;
+      padding: 20px 0;
+    }
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        height: 70vh;
+      }
+
+      .speaker-card {
+        margin-bottom: 1rem;
+      }
+
+      .program-item {
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="gradient-bg text-white">
+  <!-- Back to top button -->
+  <div class="back-to-top" id="backToTop">
+    <i class='bx bx-chevron-up text-2xl'></i>
+  </div>
+
+  <!-- Header/Navigation -->
+  <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <h1 class="text-2xl font-bold text-blue-400">Criptoconferencia</h1>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-button" class="md:hidden text-white">
+        <i class='bx bx-menu text-2xl'></i>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8">
+        <a href="#inicio" class="hover:text-blue-400 transition-colors">Inicio</a>
+        <a href="#programa" class="hover:text-blue-400 transition-colors">Programa</a>
+        <a href="#speakers" class="hover:text-blue-400 transition-colors">Speakers</a>
+        <a href="#sponsors" class="hover:text-blue-400 transition-colors">Sponsors</a>
+        <a href="#organizadores" class="hover:text-blue-400 transition-colors">Organizadores</a>
+        <a href="#aliados" class="hover:text-blue-400 transition-colors">Aliados</a>
+        <a href="#ediciones" class="hover:text-blue-400 transition-colors">Ediciones Anteriores</a>
+        <a href="#contacto" class="hover:text-blue-400 transition-colors">Contacto</a>
+      </nav>
+
+      <button
+        class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+        Mirar Streaming
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="mobile-menu md:hidden fixed top-0 left-0 w-64 h-full bg-black/95 z-50 p-6">
+      <button id="close-menu" class="absolute top-4 right-4 text-white">
+        <i class='bx bx-x text-2xl'></i>
+      </button>
+      <div class="flex flex-col space-y-6 mt-12">
+        <a href="#inicio" class="hover:text-blue-400 transition-colors text-lg">Inicio</a>
+        <a href="#programa" class="hover:text-blue-400 transition-colors text-lg">Programa</a>
+        <a href="#speakers" class="hover:text-blue-400 transition-colors text-lg">Speakers</a>
+        <a href="#sponsors" class="hover:text-blue-400 transition-colors text-lg">Sponsors</a>
+        <a href="#organizadores" class="hover:text-blue-400 transition-colors text-lg">Organizadores</a>
+        <a href="#aliados" class="hover:text-blue-400 transition-colors text-lg">Aliados</a>
+        <a href="#ediciones" class="hover:text-blue-400 transition-colors text-lg">Ediciones Anteriores</a>
+        <a href="#contacto" class="hover:text-blue-400 transition-colors text-lg">Contacto</a>
+        <button
+          class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors w-full">
+          Mirar Streaming
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Video -->
+  <section id="inicio" class="hero-section">
+    <video autoplay muted loop class="video-background">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-background-158-large.mp4"
+        type="video/mp4">
+      Tu navegador no soporta el elemento de video.
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content container mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
+      <h2 class="text-2xl md:text-4xl font-bold mb-4">SANTA CRUZ DE LA SIERRA</h2>
+      <h1 class="text-4xl md:text-6xl font-bold mb-4">Quinta Edición <span
+          class="text-blue-400">Criptoconferencia</span></h1>
+      <p class="text-xl md:text-2xl mb-8">Viernes 6 de Diciembre 2024</p>
+      <p class="text-lg md:text-xl mb-12">Centro de Convenciones Fexpocruz</p>
+
+      <!-- Countdown Timer -->
+      <div class="flex justify-center space-x-4 mb-12">
+        <div class="countdown-box text-center">
+          <div id="days" class="text-3xl md:text-4xl font-bold text-blue-400">00</div>
+          <div class="text-sm">Días</div>
+        </div>
+        <div class="countdown-box text-center">
+          <div id="hours" class="text-3xl md:text-4xl font-bold text-blue-400">00</div>
+          <div class="text-sm">Horas</div>
+        </div>
+        <div class="countdown-box text-center">
+          <div id="minutes" class="text-3xl md:text-4xl font-bold text-blue-400">00</div>
+          <div class="text-sm">Minutos</div>
+        </div>
+        <div class="countdown-box text-center">
+          <div id="seconds" class="text-3xl md:text-4xl font-bold text-blue-400">00</div>
+          <div class="text-sm">Segundos</div>
+        </div>
+      </div>
+
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold text-lg transition-colors">
+        Mirar Streaming
+      </button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Quinta Edición Criptoconferencia</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <p class="text-lg mb-4">
+              Por quinto año se realizará la conferencia que reúne a grandes actores del ecosistema de las
+              criptomonedas, bitcoin y blockchain.
+            </p>
+            <p class="text-lg mb-4">
+              Está enfocado a profesionales, estudiantes, empresarios y cualquier persona que quiera aprender sobre esta
+              tecnología y las oportunidades de esta industria.
+            </p>
+            <p class="text-lg">
+              Los expositores son internacionales y referentes bolivianos. Nuestra misión es educar y posicionar a
+              Bolivia como uno de los países de mayor adopción y oportunidades para desarrollar el ecosistema cripto.
+            </p>
+          </div>
+          <div>
+            <p class="text-lg mb-4">
+              El evento será presencial y también por streaming para todo Latinoamérica. Para los que asistan presencial
+              dispondrán de la sala de conferencias y espacio de networking con stands.
+            </p>
+            <p class="text-lg">
+              Por quinto año se realizará la conferencia que reúne a grandes actores del ecosistema de las
+              criptomonedas, bitcoin y blockchain. Está enfocado a profesionales, estudiantes, empresarios y cualquier
+              persona que quiera aprender sobre esta tecnología y las oportunidades de esta industria.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 md:py-24 bg-blue-900/30">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">NO TE PIERDAS ESTE EVENTO</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Únete a la comunidad cripto más grande de Bolivia y Latinoamérica</p>
+
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold text-lg transition-colors">
+        Mirar Streaming
+      </button>
+    </div>
+  </section>
+
+  <!-- Program Section -->
+  <section id="programa" class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">PROGRAMA</h2>
+      <p class="text-xl text-center mb-12">Cronograma Del Evento</p>
+
+      <div class="max-w-4xl mx-auto">
+        <!-- Program Item 1 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">14:30 pm</span>
+            <span class="mx-2 hidden md:block">|</span>
+            <span class="font-bold">Viernes 6 de Diciembre</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Acreditación de entradas</h3>
+        </div>
+
+        <!-- Program Item 2 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">15:00 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Apertura de la cripto conferencia</h3>
+          <p class="text-gray-300">Alison Berbetty</p>
+        </div>
+
+        <!-- Program Item 3 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">15:15 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Adopción empresarial de bitcoin</h3>
+          <p class="text-gray-300">Leopoldo Bebchuk – Jefe de producto de MicroStrategy</p>
+        </div>
+
+        <!-- Program Item 4 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">15:45 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Tokenización</h3>
+          <p class="text-gray-300">Huascar Miranda – Gerente de Blockchain Consultora, pionero en el desarrollo de
+            proyectos de tokenización, criptomonedas y billeteras</p>
+        </div>
+
+        <!-- Program Item 5 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">16:15 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Panel: Ecosistema Boliviano de blockchain y cripto</h3>
+          <p class="text-gray-300">Huascar Miranda de Asoblockchain, Gabriela Melendres de bitcoin research, Fritz
+            Reckling de Cámara Boliviana de Blockchain y Cecilia Contreras de ethereum Bolivia</p>
+        </div>
+
+        <!-- Program Item 6 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">16:45 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Charla: Cómo progresar con cripto en tiempos de crisis</h3>
+          <p class="text-gray-300">Pedro Rey – CriptoEducador en varios países y comunidades</p>
+        </div>
+
+        <!-- Program Item 7 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">17:15 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">COFFEE BREAK Y NETWORKING</h3>
+        </div>
+
+        <!-- Program Item 8 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">17:30 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Panel: Regulación y desafíos para la adopción de blockchain y cripto</h3>
+          <p class="text-gray-300">Ph.D.c. F. Fabian Espinoza, Mtr Wilson Veliz, Economista Wilbur Brun. Moderador Abg
+            Christian Rivas de Bitcoin Bolivia</p>
+        </div>
+
+        <!-- Program Item 9 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">18:00 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Charla sobre Meru APP</h3>
+          <p class="text-gray-300">Carlos Neira – CoFounder Meru – R3mit Solutions Inc</p>
+        </div>
+
+        <!-- Program Item 10 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">18:30 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Panel: Actualidad y proyección a futuro de blockchain y cripto en Bolivia
+          </h3>
+          <p class="text-gray-300">Samuel Doria Medina, Regulador invitado, Moderador Robson Almeida</p>
+        </div>
+
+        <!-- Program Item 11 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">19:00 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Bitget exchange y P2P</h3>
+          <p class="text-gray-300">Representante de Bitget Exchange</p>
+        </div>
+
+        <!-- Program Item 12 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">19:30 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Panel de expositores</h3>
+        </div>
+
+        <!-- Program Item 13 -->
+        <div class="program-item">
+          <div class="flex flex-col md:flex-row md:items-center mb-2">
+            <span class="text-blue-400 font-bold text-lg">20:00 pm</span>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Cierre del evento a cargo de organizadores</h3>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <p class="text-lg mb-4">Entérate de las novedades, sorteos y sorpresas en nuestro instagram y twitter
+          @cripto_conf</p>
+        <p class="text-lg mb-6">¡Únete al grupo de whatsapp si tienes dudas!</p>
+        <button
+          class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold flex items-center justify-center mx-auto">
+          <i class='bx bxl-whatsapp text-2xl mr-2'></i> Whatsapp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speakers Section -->
+  <section id="speakers" class="py-16 md:py-24 bg-black/30">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">THE LEADING VOICES.</h2>
+      <p class="text-xl text-center mb-12">ON CRYPTO'S BIGGEST STAGE.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Featured Speakers -->
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="PACLO ARDOINO" class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">PACLO ARDOINO</h3>
+          <p class="text-gray-300 text-center mb-2">TETHER CEO</p>
+        </div>
+
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="DONALD TRUMP JR." class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">DONALD TRUMP JR.</h3>
+          <p class="text-gray-300 text-center mb-2">WORLD LIBERTY FINANCIAL CO-FOUNDER</p>
+        </div>
+
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="JEFF YAN" class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">JEFF YAN</h3>
+          <p class="text-gray-300 text-center mb-2">HYPERLIQUID LABS CEO</p>
+        </div>
+
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="JESUS BASSET" class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">JESUS BASSET</h3>
+          <p class="text-gray-300 text-center mb-2">CREATURE</p>
+        </div>
+
+        <!-- Additional Speakers -->
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="Huascar Miranda" class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">Huascar Miranda</h3>
+          <p class="text-gray-300 text-center mb-2">Gerente de Blockchain consultora</p>
+        </div>
+
+        <div class="speaker-card rounded-xl p-6">
+          <img
+            src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+            alt="Alison Berbetty" class="speaker-image">
+          <h3 class="text-xl font-bold text-center mb-2">Alison Berbetty</h3>
+          <p class="text-gray-300 text-center mb-2">Presentadora del evento</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <button
+          class="border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white px-6 py-2 rounded-lg font-medium transition-colors">
+          SEE MORE SPEAKERS
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors Section -->
+  <section id="sponsors" class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Sponsors</h2>
+      <p class="text-xl text-center mb-12">Nuestros Sponsors y Partners</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Binance_logo.svg/2560px-Binance_logo.svg.png"
+            alt="Binance" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Coinbase_logo.svg/1000px-Coinbase_logo.svg.png"
+            alt="Coinbase" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kraken_logo.svg/2560px-Kraken_logo.svg.png"
+            alt="Kraken" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ethereum_logo_2014.svg/1257px-Ethereum_logo_2014.svg.png"
+            alt="Ethereum" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/en/b/b9/Solana_logo.png" alt="Solana" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Polkadot_Logotype_color.png/1280px-Polkadot_Logotype_color.png"
+            alt="Polkadot" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img src="https://cryptologos.cc/logos/cardano-ada-logo.png" alt="Cardano" class="sponsor-image">
+        </div>
+        <div class="sponsor-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Chainlink_logo.svg/1200px-Chainlink_logo.svg.png"
+            alt="Chainlink" class="sponsor-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizers Section -->
+  <section id="organizadores" class="py-16 md:py-24 bg-black/30">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Organizadores</h2>
+      <p class="text-xl text-center mb-12">Nuestros Organizadores</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="feature-card p-6 rounded-xl">
+          <h3 class="text-xl font-bold mb-4 text-blue-400">Organizador PRINCIPAL</h3>
+          <p class="text-gray-300 mb-4">
+            Una de las comunidades mas activas de Argentina que organiza eventos, conferencias, hackathon principalmente
+            en Argentina pero también en otros países, con trayectoria desde 2017.
+          </p>
+          <p class="text-gray-300">
+            Pedro Rey es el principal responsable de la organización y el equipo a cargo.
+          </p>
+        </div>
+
+        <div class="feature-card p-6 rounded-xl">
+          <h3 class="text-xl font-bold mb-4 text-blue-400">CO-Organizador</h3>
+          <p class="text-gray-300">
+            La comunidad mas activa y una de las de mayor trayectoria de Bolivia que realiza eventos, meetups,
+            hackathones, con presencia en Santa Cruz, La Paz y Cochabamba.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Allies Section with Carousel -->
+  <section id="aliados" class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Aliados</h2>
+      <p class="text-xl text-center mb-12">Nuestros Aliados</p>
+
+      <!-- Swiper -->
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/1200px-Bitcoin.svg.png"
+                alt="Bitcoin" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Ethereum-icon-purple.svg/1200px-Ethereum-icon-purple.svg.png"
+                alt="Ethereum" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/multi-collateral-dai-dai-logo.png" alt="Dai" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/uniswap-uni-logo.png" alt="Uniswap" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/aave-aave-logo.png" alt="Aave" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/chainlink-link-logo.png" alt="Chainlink" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/the-graph-grt-logo.png" alt="The Graph" class="sponsor-image">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="sponsor-logo">
+              <img src="https://cryptologos.cc/logos/compound-comp-logo.png" alt="Compound" class="sponsor-image">
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Previous Editions Section -->
+  <section id="ediciones" class="py-16 md:py-24 bg-black/30">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Ediciones Anteriores</h2>
+
+      <div class="max-w-4xl mx-auto">
+        <p class="text-lg mb-4">
+          El organizador principal Pedro Rey tiene experiencia organizando eventos y conferencias en México, Uruguay, El
+          Salvador, Bolivia, Colombia y otros países. Pero la criptoconferencia que es un evento anual, se realizó en 4
+          ediciones en Buenos Aires, La Plata.
+        </p>
+        <p class="text-lg mb-4">
+          En la primera edición también hicimos hackathon con el apoyo de las empresas, exchanges y los proyectos WEB3,
+          con un enfoque en la educación con proyectos líderes de la industria cripto para la comunidad en general,
+          empresas y entidades aliadas, contando con más de 150 asistentes en cada edición, más de 3 mil impresiones en
+          redes sociales por post en redes de empresas y medios co organizadores, streaming con equipo de televisión
+          para toda latinoamérica.
+        </p>
+        <p class="text-lg">
+          El organizador principal Pedro Rey tiene experiencia organizando eventos y conferencias en México, Uruguay, El
+          Salvador, Bolivia, Colombia y otros países. Pero la criptoconferencia que es un evento anual, se realizó en 4
+          ediciones en Buenos Aires, La Plata. En la primera edición también hicimos hackathon con el apoyo de las
+          empresas, exchanges y los proyectos WEB3, con un enfoque en la educación con proyectos líderes de la industria
+          cripto para la comunidad en general, empresas y entidades aliadas, contando con más de 150 asistentes en cada
+          edición, más de 3 mil impresiones en redes sociales por post en redes de empresas y medios co organizadores,
+          streaming con equipo de televisión para toda latinoamérica.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contacto" class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Contacto</h2>
+      <p class="text-xl text-center mb-12">Si queres ser Sponsor o solicitar información ¡Escribinos!</p>
+
+      <div class="max-w-2xl mx-auto">
+        <form class="space-y-6">
+          <div>
+            <label for="name" class="block text-sm font-medium mb-2">Tu nombre</label>
+            <input type="text" id="name"
+              class="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium mb-2">Tu correo electronico</label>
+            <input type="email" id="email"
+              class="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label for="subject" class="block text-sm font-medium mb-2">Asunto</label>
+            <input type="text" id="subject"
+              class="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium mb-2">Mensaje</label>
+            <textarea id="message" rows="5"
+              class="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-colors">
+            Enviar Mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-black/80">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <h2 class="text-2xl font-bold text-blue-400">Criptoconferencia</h2>
+          <p class="text-gray-400 mt-2">Quinta Edición - Santa Cruz de la Sierra</p>
+        </div>
+
+        <div class="flex space-x-6 mb-6 md:mb-0">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i class='bx bxl-twitter text-2xl'></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i class='bx bxl-instagram text-2xl'></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i class='bx bxl-facebook text-2xl'></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i class='bx bxl-telegram text-2xl'></i>
+          </a>
+        </div>
+
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+          Mirar Streaming
+        </button>
+      </div>
+
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 Criptoconferencia. All rights reserved. Powered by Taier Sistemas</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('active');
+        });
+
+        document.getElementById('close-menu').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.remove('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.remove('active');
+            });
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const eventDate = new Date('December 6, 2024 14:30:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('days').innerHTML = '00';
+                document.getElementById('hours').innerHTML = '00';
+                document.getElementById('minutes').innerHTML = '00';
+                document.getElementById('seconds').innerHTML = '00';
+            }
+        }
+        
+        // Update countdown every second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize Swiper
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 2,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 3,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 5,
+                    spaceBetween: 40,
+                },
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            loop: true,
+        });
+  </script>
+</body>
+
+</html>

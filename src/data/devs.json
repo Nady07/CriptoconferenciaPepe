@@ -1,0 +1,527 @@
+[
+  {
+    "id": 1,
+    "nombre_completo": "Valeria Izquierdo Carvallo",
+    "correo_electronico": "valu.izquierdoc@gmail.com",
+    "numero_contacto": "+59171494206",
+    "sobre_ti": "Ingeniera mecatrónica y docente universitaria, tutora de proyectos de grado.",
+    "ocupacion_actual": "Docente universitaria",
+    "estudios": {
+      "carrera": "Ingeniería Mecatrónica",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Docente / Tutora",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/ValeriaIzquierdo.jpg",
+    "area_colaboracion": "Ciencias e Ingeniería",
+    "experiencia_areas": [
+      "Docencia",
+      "Mecatrónica"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [],
+    "experiencia_eventos": "",
+    "fortaleza": "Capacidad de guiar y formar en proyectos técnicos.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Domingo"
+    ],
+    "horarios_disponibles": "Todo el día",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 2,
+    "nombre_completo": "Jose Daniel Mendoza Guzman",
+    "correo_electronico": "jdanielmendoza987@gmail.com",
+    "numero_contacto": "+59171024318",
+    "sobre_ti": "Desarrollador Full Stack en UplabsAI con experiencia en IA y automatizaciones.",
+    "ocupacion_actual": "Desarrollador Full Stack",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Software Engineer",
+      "empresa": "UplabsAI"
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/JoseDanielMendoza.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Automatizaciones con IA",
+      "React",
+      "Node.js",
+      "VR",
+      "n8n"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "React",
+      "Node.js",
+      "HTML5",
+      "CSS3",
+      "Git",
+      "n8n"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad de crear soluciones innovadoras con enfoque en cliente.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado",
+      "Domingo"
+    ],
+    "horarios_disponibles": "Todo el fin de semana",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 3,
+    "nombre_completo": "Josue Lemus Miranda",
+    "correo_electronico": "josueunueve@gmail.com",
+    "numero_contacto": "+59169757935",
+    "sobre_ti": "Desarrollador de software especializado en frontend web y móvil.",
+    "ocupacion_actual": "Frontend Developer",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/JosueLemus.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Frontend Web",
+      "Frontend Mobile"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "React",
+      "Flutter"
+    ],
+    "experiencia_eventos": "",
+    "fortaleza": "Enfoque en la experiencia de usuario.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado",
+      "Domingo"
+    ],
+    "horarios_disponibles": "Sábado desde mediodía / Domingo hasta mediodía",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 5,
+    "nombre_completo": "Harold Romero Albarado",
+    "correo_electronico": "harold.romero.albarado@gmail.com",
+    "numero_contacto": "+59171190290",
+    "sobre_ti": "Backend developer, DevOps y experiencia en modelos de IA open source.",
+    "ocupacion_actual": "Backend Developer",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/HaroldRomero.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Backend",
+      "IA",
+      "Flutter",
+      "DevOps"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Flutter",
+      "Python"
+    ],
+    "experiencia_eventos": "",
+    "fortaleza": "Desarrollo robusto y escalable.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado",
+      "Domingo"
+    ],
+    "horarios_disponibles": "Sábado 11:30-21:00 / Domingo 09:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 5,
+    "nombre_completo": "Juan Marcelo Yañez Baltazar",
+    "correo_electronico": "msc.marceloyanez@gmail.com",
+    "numero_contacto": "+59170832808",
+    "sobre_ti": "Me desempeño en áreas relacionadas con el desarrollo tecnológico, la innovación y el análisis de datos.",
+    "ocupacion_actual": "Profesional",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/MarceloYanez.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Python",
+      "Power BI"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 6,
+    "nombre_completo": "Daniel Cueto Torrico",
+    "correo_electronico": "danielcuetorrico@gmail.com",
+    "numero_contacto": "+59177667376",
+    "sobre_ti": "Ingeniero Informático especializado en desarrollo Full Stack con React y Node.js.",
+    "ocupacion_actual": "Desarrollador",
+    "estudios": {
+      "carrera": "Ingeniería Informática",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Full Stack Developer",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/DanielCueto.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "React",
+      "Node.js",
+      "SQL"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "React",
+      "Node.js",
+      "SQL"
+    ],
+    "experiencia_eventos": "",
+    "fortaleza": "Capacidad de desarrollo ágil con tecnologías modernas.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado",
+      "Domingo"
+    ],
+    "horarios_disponibles": "Desde las 12:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 7,
+    "nombre_completo": "Alejandro Bolivar",
+    "correo_electronico": "luchobolivararamayo@gmail.com",
+    "numero_contacto": "+59173657772",
+    "sobre_ti": "CTO de Bolivarapps, con más de 11 años de experiencia en desarrollo móvil (Android & iOS), arquitecturas escalables y ciberseguridad. Mentor y consultor en innovación tecnológica, apasionado por impulsar el crecimiento de comunidades tech en Latinoamérica.",
+    "ocupacion_actual": "Profesional",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/AlejandroBolivar.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "React",
+      "Flutter"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 8,
+    "nombre_completo": "Moises David Cisneros",
+    "correo_electronico": "moisescisnerosdl@gmail.com",
+    "numero_contacto": "+59175556833",
+    "sobre_ti": "Soy desarrollador con experiencia en Web3, backend y DevOps",
+    "ocupacion_actual": "Desarrollador",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/MoisesCisneros.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Python",
+      "JavaScript",
+      "Firebase",
+      "Solidity"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 10,
+    "nombre_completo": "Juan Pablo Villazon",
+    "correo_electronico": "juanpablo.villazon@gmail.com",
+    "numero_contacto": "+7501501478547912",
+    "sobre_ti": " Ingeniero electrónico y de sistemas, tengo experiencia en desarrollo y prototipado de soluciones electrónicas y aplicaciones informáticas.",
+    "ocupacion_actual": "Ingeniero electrónico y de sistemas",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/JuanPabloVillazon.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Electronica"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 9,
+    "nombre_completo": "Maria Lourdes Vaca",
+    "correo_electronico": "louvp24@gmail.com",
+    "numero_contacto": "+59178547912",
+    "sobre_ti": "tenido la grata experiencia de estar en el área de robótica, desarrollo web.",
+    "ocupacion_actual": "Desarrolladora",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/MariaLourdesVaca.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Figma",
+      "Canva",
+      "Github",
+      "Solidity"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  },
+  {
+    "id": 10,
+    "nombre_completo": "Jose Jesus Cabrera",
+    "correo_electronico": "/leads/Jesus.jpg",
+    "numero_contacto": "+59178547912",
+    "sobre_ti": ".",
+    "ocupacion_actual": "",
+    "estudios": {
+      "carrera": "",
+      "universidad": ""
+    },
+    "trabajo": {
+      "cargo": "Consultor / Desarrollador",
+      "empresa": ""
+    },
+    "links": {
+      "instagram": "",
+      "linkedin": "",
+      "facebook": "",
+      "x": ""
+    },
+    "fotografia": "./mentores/Jesus.jpg",
+    "area_colaboracion": "Software/Computacionales",
+    "experiencia_areas": [
+      "Desarrollo web",
+      "Modelos de negocio",
+      "Emprendimiento digital",
+      "Inteligencia Artificial",
+      "Análisis de datos",
+      "Visualización BI"
+    ],
+    "deseos_aprendizaje": "",
+    "habilidades_blandas": [],
+    "herramientas_tecnologias": [
+      "Relaciones",
+      "Comunicación",
+      "Networking"
+    ],
+    "experiencia_eventos": "Sí",
+    "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
+    "taller_charla": "",
+    "dias_disponibles": [
+      "Sábado"
+    ],
+    "horarios_disponibles": "09:00 a 21:00",
+    "asistido_eventos": "",
+    "conocimiento_comunidad": "",
+    "motivacion": []
+  }
+]
