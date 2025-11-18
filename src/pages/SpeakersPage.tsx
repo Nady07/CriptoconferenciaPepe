@@ -162,7 +162,7 @@ const SpeakersPage = () => {
         </div>
         
         <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-          Nuestros Speakers
+          Nuestros Expositores
         </h1>
         
         <div className="w-16 h-0.5 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full mx-auto mb-4"></div>

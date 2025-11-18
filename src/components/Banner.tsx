@@ -145,19 +145,19 @@ const StatsCarousel = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 2) % stats.length); // avanzar 2 en 2
-    }, 4000); // más lento
+      setActiveIndex((prev) => (prev + 2) % stats.length);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="w-full mt-6">
+    <div className="w-full mt-4">
       {/* Desktop Grid */}
-      <div className="hidden sm:grid grid-cols-5 gap-6 text-center max-w-4xl mx-auto">
+      <div className="hidden sm:grid grid-cols-4 gap-4 text-center max-w-2xl mx-auto">
         {stats.map((stat, i) => (
           <div key={i}>
-            <div className="text-2xl font-bold text-[#8b8df2]">{stat.number}</div>
-            <div className="text-sm text-white/70">{stat.label}</div>
+            <div className="text-xl font-bold text-[#ffffff]">{stat.number}</div>
+            <div className="text-xs text-white/70">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -171,9 +171,9 @@ const StatsCarousel = () => {
           }}
         >
           {stats.map((stat, i) => (
-            <div key={i} className="flex-shrink-0 w-1/2 flex flex-col items-center p-4">
-              <div className="text-xl font-bold text-[#8b8df2]">{stat.number}</div>
-              <div className="text-sm text-white/70">{stat.label}</div>
+            <div key={i} className="flex-shrink-0 w-1/2 flex flex-col items-center p-2">
+              <div className="text-lg font-bold text-[#f4f4f4]">{stat.number}</div>
+              <div className="text-xs text-white/70">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -208,15 +208,17 @@ const Banner = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Video autoplay
+  // Video autoplay - función corregida
   useEffect(() => {
     if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch((error) => {
+        console.log("Autoplay prevented:", error);
+      });
     }
   }, []);
 
   return (
-    <section className="relative flex items-center justify-center min-h-screen px-4 py-8 sm:px-6 sm:py-12 overflow-hidden bg-[#111122]">
+    <section className="relative flex items-center justify-center min-h-[90vh] px-4 py-8 sm:px-6 sm:py-12 overflow-hidden bg-[#111122]">
       {/* Video de fondo */}
       <video
         ref={videoRef}
@@ -237,41 +239,43 @@ const Banner = () => {
       <BlockchainSVG />
 
       {/* Contenido */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-start justify-between gap-8">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
         {/* Izquierda */}
-        <div className="lg:w-2/3 text-left p-4 lg:p-8">
-          <p className="text-[#8b8df2] text-sm font-medium uppercase tracking-[0.15em] mb-2">
+        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
+          <p className="text-[#8b8df2] text-xs sm:text-sm font-medium uppercase tracking-[0.15em] mb-2">
             El Evento cripto mas importante
           </p>
-          <h2 className="text-xl sm:text-2xl font-semibold text-white uppercase tracking-[0.08em] mb-2 opacity-90">
-            Santa Cruz de la Sierra
+          <h2 className="text-lg sm:text-xl font-semibold text-white uppercase tracking-[0.08em] mb-2 opacity-90">
+            La Paz 
           </h2>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f9f9ff] leading-tight mb-3">
             6ta Edición <br />
-            <span className="bg-gradient-to-r from-[#8b8df2] to-[#6b6de8] text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-[#212259] to-[#6b6de8] text-transparent bg-clip-text">
               Criptoconferencia
             </span>
           </h1>
 
           {/* Fechas */}
-          <div className="mb-6">
-            <p className="text-base font-medium text-[#8b8df2] mb-1">La Paz 6 de diciembre</p>
-            <p className="text-sm text-white/70">Campo ferial Chuquiago Marka</p>
+          <div className="mb-4">
+            <p className="text-sm sm:text-base font-medium">
+              <span className="text-[#e1e2fb]">6 de diciembre</span>
+              <span className="text-[#fdeeee]"> — Campo ferial Chuquiago Marka</span>
+            </p>
           </div>
 
           {/* Botones */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row gap-2 mb-4 justify-center lg:justify-start">
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#2a2f6b] to-[#3a3f8a] text-white font-medium rounded-lg hover:scale-105 transition-transform duration-300"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-[#2a2f6b] to-[#3a3f8a] text-white font-medium rounded-lg hover:scale-105 transition-transform duration-300 text-sm sm:text-base"
             >
               Comprar Entrada
             </a>
             <a
               href="#streaming"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#1a1e49] to-[#2a2f6b] text-white/80 font-medium rounded-lg hover:scale-105 transition-transform duration-300"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-[#1a1e49] to-[#2a2f6b] text-white/80 font-medium rounded-lg hover:scale-105 transition-transform duration-300 text-sm sm:text-base"
             >
               Mirar Streaming
             </a>
@@ -281,8 +285,8 @@ const Banner = () => {
           <StatsCarousel />
         </div>
 
-        {/* Derecha - Countdown */}
-        <div className="lg:w-1/3 flex flex-col items-center justify-center p-4 lg:p-8">
+        {/* Derecha - Countdown - Siempre centrado y más compacto */}
+        <div className="lg:w-1/3 flex justify-center p-2 lg:p-4 mt-2 lg:mt-0">
           <div className="grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-xs">
             {[
               { label: "Días", value: timeLeft.days },
@@ -292,12 +296,12 @@ const Banner = () => {
             ].map(({ label, value }) => (
               <div
                 key={label}
-                className="flex flex-col items-center justify-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-3 hover:border-[#8b8df2]/30 transition-all duration-300"
+                className="flex flex-col items-center justify-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-2 hover:border-[#8b8df2]/30 transition-all duration-300"
               >
-                <span className="text-xl sm:text-2xl font-bold text-white mb-1">
-                  {String(value).padStart(2, "0")}
+                <span className="text-lg sm:text-xl font-bold text-white mb-1">
+                  {String(value).padStart(2, '0')}
                 </span>
-                <span className="text-xs font-medium uppercase tracking-wider text-[#8b8df2]">
+                <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#8b8df2]">
                   {label}
                 </span>
               </div>

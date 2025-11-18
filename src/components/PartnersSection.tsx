@@ -18,16 +18,13 @@ const PartnersSection = () => {
       <div className="max-w-6xl mx-auto text-center mb-10">
 
         <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
-                    Nuestros Aliados
+                    Nuestros Sponsors
         </h2>
-        <p className="text-[#CCCCFF] text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-          Agradecemos enormemente el apoyo de las organizaciones e instituciones que hacen posible este evento de blockchain y criptomonedas.
-        </p>
       </div>
 
       {/* Carrusel animado */}
       <div className="relative w-full overflow-hidden">
-        <div className="flex animate-scroll gap-8 px-4 py-4">
+        <div className="flex animate-scroll gap-8 px-1 py-0">
           {[...partners, ...partners].map((partner, index) => (
             <div
               key={index}

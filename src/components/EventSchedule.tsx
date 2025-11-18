@@ -8,7 +8,7 @@ const EventSchedule = () => {
   
   if (!currentSchedule) {
     return (
-      <section className="min-h-screen bg-[#191932] text-white flex items-center justify-center">
+      <section className="min-h-screen bg-[#17172D] text-white flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-white">No hay programación disponible</h2>
           <p className="text-[#1753e2] mt-2">Próximamente se publicará el cronograma</p>
@@ -134,15 +134,15 @@ const EventSchedule = () => {
   );
 
   return (
-    <section id="cronograma" className="min-h-screen bg-gradient-to-br from-[#141427] to-[#191932] text-white relative overflow-hidden">
+    <section id="cronograma" className="min-h-screen bg-gradient-to-br from-[#17172D] to-[#191932] text-white relative overflow-hidden">
       <CryptoBackground />
       
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-3">
             <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <span className="text-[#1753e2] text-sm font-semibold">CONFERENCIA CRIPTO 2025</span>
+            <span className="text-[#1753e2] text-sm font-semibold">CONFERENCIA CRIPTO 2024</span>
             <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
           </div>
           
@@ -155,7 +155,7 @@ const EventSchedule = () => {
               <i className="bx bx-calendar text-xs"></i>
               <span>{date}</span>
             </div>
-            <div className="w-1 h-1 bg-[#1753e2] rounded-full"></div>
+            <div className="w-1 h-1 bg-[#ecf0fa] rounded-full"></div>
             <div className="flex items-center gap-1">
               <i className="bx bx-time text-xs"></i>
               <span>14:30 - 20:00</span>
