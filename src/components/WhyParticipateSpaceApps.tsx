@@ -32,8 +32,7 @@ const WhyParticipateCripto = () => {
         {/* Header */}
         <div className="text-center mb-6">
         <div className="inline-flex items-center gap-2 mb-3">
-          <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-          <span className="text-[#1753e2] text-sm font-semibold uppercase tracking-wide">BENEFICIOS EXCLUSIVOS</span>
+          <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div> 
           <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
         </div>
 
