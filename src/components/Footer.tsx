@@ -9,6 +9,9 @@ import InfoSpaceApps from "./InfoSpaceApps";
 // import BenefitsForParticipants from "./BenefitsForParticipants";
 import OrganizersSection from "./OrganizersSection";
 import WhyParticipateSpaceApps from "./WhyParticipateSpaceApps";
+import SectionSponsor from "./SectionSponsor";
+
+
 const Footer = () => {
   return (
     <footer className="bg-[#111122] text-[#CCCCFF] py-8">
@@ -21,6 +24,9 @@ const Footer = () => {
       <AlliesSection />
       {/* <EventStats /> */}
       <EventSchedule />
+
+<SectionSponsor />
+
       <OrganizersSection />
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:text-left">

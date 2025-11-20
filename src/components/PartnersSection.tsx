@@ -1,13 +1,11 @@
 
 const partners = [
-  { name: "hervas", logo: "../sponsors/hervascolor.png" },
-  { name: "gdg", logo: "../sponsors/gdg.png" },
-  { name: "wtm", logo: "../sponsors/wtm.png" },
-  { name: "mujerestics", logo: "../sponsors/mujerestics.png" },
+  { name: "hervas", logo: "../sponsors/bitcoin_bo.png" },
+  { name: "aeternam", logo: "../sponsors/aeternam.png" },
+  { name: "avalanche", logo: "../sponsors/avalanche.png" },
   { name: "Buidlers Bolivia", logo: "../sponsors/Buidlers.png" },
   { name: "Universidad Católica Boliviana", logo: "../sponsors/ucb.png" },
   { name: "Vaquita", logo: "../sponsors/vaquita.png" },
-  { name: "Ficct Ladies", logo: "../sponsors/FicctLadies.png" },
   { name: "cursor", logo: "../sponsors/cursor.png" },
 ];
 
