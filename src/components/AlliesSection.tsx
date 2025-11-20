@@ -1,19 +1,16 @@
 
 const Allies = [
-  { name: "hervas", logo: "../sponsors/hervascolor.png" },
-  { name: "gdg", logo: "../sponsors/gdg.png" },
+  { name: "hervas", logo: "../sponsors/bitcoin_bo.png" },
+  { name: "gdg", logo: "../public/sponsors/cablock_bo.png" },
   { name: "wtm", logo: "../sponsors/wtm.png" },
-  { name: "mujerestics", logo: "../sponsors/mujerestics.png" },
-  { name: "Buidlers Bolivia", logo: "../sponsors/Buidlers.png" },
-  { name: "Universidad Católica Boliviana", logo: "../sponsors/ucb.png" },
-  { name: "Vaquita", logo: "../sponsors/vaquita.png" },
-  { name: "Ficct Ladies", logo: "../sponsors/FicctLadies.png" },
-  { name: "cursor", logo: "../sponsors/cursor.png" },
+  { name: "mujerestics", logo: "../public/sponsors/ethereum.png" },
+  { name: "Buidlers Bolivia", logo: "../public/sponsors/asobloackchain_bo.png" },
+  { name: "Universidad Católica Boliviana", logo: "../public/sponsors/comunidadCripto_bo.png" },
 ];
 
 const AlliesSection = () => {
   return (
-    <section className="w-full bg-gradient-to-br from-[#111122] via-[#1a1a33] to-[#222244] py-8 px-1  text-white overflow-hidden">
+    <section className="w-full bg-gradient-to-br from-[#212140] via-[#2b2b54] to-[#222244] py-8 px-1  text-white overflow-hidden">
       {/* Título y descripción */}
       <div className="max-w-6xl mx-auto text-center mb-10">
 

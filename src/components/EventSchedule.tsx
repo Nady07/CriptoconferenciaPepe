@@ -206,30 +206,26 @@ const EventSchedule = () => {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-8 pt-6 border-t border-white/10">
-          <div className="flex flex-wrap justify-center gap-6 text-xs text-[#6769ac]">
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-[#1753e2] rounded-full"></div>
-              <span>Conferencias</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-[#6769ac] rounded-full"></div>
-              <span>Paneles</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-[#444484] rounded-full"></div>
-              <span>Networking</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-[#150d77] rounded-full"></div>
-              <span>Inauguración</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-[#373C84] rounded-full"></div>
-              <span>Clausura</span>
-            </div>
-          </div>
-        </div>
+<div className="text-center mt-8 pt-6 border-t border-white/10">
+  <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base">
+    <div className="flex items-center gap-2">
+      <div className="w-2 h-2 bg-[#1753e2] rounded-full flex-shrink-0"></div>
+      <span className=" text-white">Oportunidades laborales</span>
+    </div>
+    <div className="flex items-center gap-2">
+      <div className="w-2 h-2 bg-[#444484] rounded-full flex-shrink-0"></div>
+      <span className=" text-white">Networking</span>
+    </div>
+    <div className="flex items-center gap-2">
+      <div className="w-2 h-2 bg-[#150d77] rounded-full flex-shrink-0"></div>
+      <span className=" text-white">Inauguración</span>
+    </div>
+    <div className="flex items-center gap-2">
+      <div className="w-2 h-2 bg-[#373C84] rounded-full flex-shrink-0"></div>
+      <span className=" text-white">Fiesta de cierre</span>
+    </div>
+  </div>
+</div>
       </div>
     </section>
   );

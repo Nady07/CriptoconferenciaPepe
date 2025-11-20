@@ -163,11 +163,11 @@ const StatsCarousel = () => {
       </div>
 
       {/* Mobile Carousel 2 en 2 */}
-      <div className="sm:hidden relative w-full overflow-hidden max-w-xs mx-auto">
+      {/* <div className="sm:hidden relative w-full overflow-hidden max-w-xs mx-auto">
         <div
           className="flex transition-transform duration-700 ease-in-out"
           style={{
-            transform: `translateX(-${(activeIndex / 2) * 100}%)`,
+            transform: `translateX(-${(activeIndex / 4) * 100}%)`,
           }}
         >
           {stats.map((stat, i) => (
@@ -177,7 +177,20 @@ const StatsCarousel = () => {
             </div>
           ))}
         </div>
+      </div> */}
+
+
+          <div className="w-full max-w-xs mx-auto">
+      <div className="grid grid-cols-4 gap-4">
+        {stats.map((stat, i) => (
+          <div key={i} className="flex flex-col items-center p-2">
+            <div className="text-lg font-bold text-[#f4f4f4]">{stat.number}</div>
+            <div className="text-xs text-white/70">{stat.label}</div>
+          </div>
+        ))}
       </div>
+    </div>
+    
     </div>
   );
 };
@@ -189,7 +202,7 @@ const Banner = () => {
 
   // Countdown
   useEffect(() => {
-    const targetDate = new Date("2025-11-30T08:00:00-04:00").getTime();
+    const targetDate = new Date("2025-12-06T08:00:00-04:00").getTime();
     const interval = setInterval(() => {
       const now = new Date().getTime();
       const distance = targetDate - now;
@@ -266,7 +279,7 @@ const Banner = () => {
           {/* Botones */}
           <div className="flex flex-col sm:flex-row gap-2 mb-4 justify-center lg:justify-start">
             <a
-              href="/"
+              href="https://eventos.clicketplus.com/evento/criptoconferencia"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-[#2a2f6b] to-[#3a3f8a] text-white font-medium rounded-lg hover:scale-105 transition-transform duration-300 text-sm sm:text-base"
