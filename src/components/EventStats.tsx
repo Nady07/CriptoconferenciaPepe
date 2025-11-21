@@ -13,7 +13,6 @@ const stats: Stat[] = [
   { value: 20, label: "Empresas Asistentes", icon: "bx bx-building" },
   { value: 10, label: "Expositores Internacionales", icon: "bx bx-microphone" },
   { value: 15, label: "Sponsors Corporativos", icon: "bx bx-briefcase-alt" },
-
 ];
 
 const EventStats = () => {
@@ -28,7 +27,7 @@ const EventStats = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     if (ref.current) observer.observe(ref.current);
@@ -45,8 +44,9 @@ const EventStats = () => {
           La Criptoconferencia en Números
         </h2>
         <p className="text-[#CCCCFF] text-sm md:text-base max-w-2xl mx-auto">
-          El evento más grande de blockchain y criptomonedas en Bolivia que reúne a la comunidad crypto, 
-          inversores y desarrolladores para construir el futuro de la tecnología descentralizada.
+          El evento más grande de blockchain y criptomonedas en Bolivia que
+          reúne a la comunidad crypto, inversores y desarrolladores para
+          construir el futuro de la tecnología descentralizada.
         </p>
       </div>
 
@@ -63,16 +63,18 @@ const EventStats = () => {
           >
             {/* Icono con fondo gradiente */}
             <div className="mb-4 p-4 bg-gradient-to-br from-[#0769E2] to-[#0776FE] rounded-full shadow-lg">
-              <i className={`${stat.icon} text-2xl text-white drop-shadow-lg`}></i>
+              <i
+                className={`${stat.icon} text-2xl text-white drop-shadow-lg`}
+              ></i>
             </div>
-            
+
             {/* Contador */}
             <span className="text-3xl md:text-4xl font-black text-[#FFFFFF] drop-shadow-lg mb-2">
               {stat.prefix || ""}
               {visible ? <Counter end={stat.value} /> : 0}
               {stat.suffix || "+"}
             </span>
-            
+
             {/* Label */}
             <span className="text-sm font-semibold text-[#0776FE] leading-tight">
               {stat.label}
@@ -88,9 +90,11 @@ const EventStats = () => {
             Impacto Real en la Comunidad Crypto
           </h3>
           <p className="text-[#CCCCFF] text-sm">
-            Más de <span className="text-[#0776FE] font-semibold">5,000 personas</span> impactadas 
-            a lo largo de nuestras 5 ediciones. Generando oportunidades de negocio, networking 
-            y educación en el ecosistema blockchain boliviano.
+            Más de{" "}
+            <span className="text-[#0776FE] font-semibold">5,000 personas</span>{" "}
+            impactadas a lo largo de nuestras 5 ediciones. Generando
+            oportunidades de negocio, networking y educación en el ecosistema
+            blockchain boliviano.
           </p>
         </div>
       </div>

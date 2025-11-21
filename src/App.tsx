@@ -29,7 +29,7 @@ const App = () => {
           <Route path="/dev/:id" component={DetailPage} />
           <Route path="/contact" component={Contact} />
           <Route path="/schedule" component={Schedule} />
-           <Route path="/creators" component={SpeakersPage} />
+          <Route path="/creators" component={SpeakersPage} />
         </Switch>
       </main>
       {/* Componente Footer */}

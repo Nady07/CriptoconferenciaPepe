@@ -13,18 +13,19 @@ const MentorsPage = () => {
     <section className="relative">
       {/* Banner superior */}
       <div className="relative w-full h-64 md:h-96 overflow-hidden">
-<img
-  src={BannerImage}
-  alt="Conoce a nuestros mentores"
-  className="w-full h-full sm:h-72 md:h-96 lg:h-[500px] xl:h-[600px] object-cover object-center brightness-75"
-/>
+        <img
+          src={BannerImage}
+          alt="Conoce a nuestros mentores"
+          className="w-full h-full sm:h-72 md:h-96 lg:h-[500px] xl:h-[600px] object-cover object-center brightness-75"
+        />
 
         <div className="absolute inset-0  flex flex-col justify-center items-center px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-extrabold text-[#E1F529] drop-shadow-lg mb-2">
             ¡Conoce a nuestros Mentores!
           </h1>
           <p className="text-white/80 max-w-3xl leading-relaxed text-lg md:text-xl mb-4">
-            Los expertos que guían y apoyan a los participantes en cada etapa del desafío, compartiendo experiencia y conocimiento.
+            Los expertos que guían y apoyan a los participantes en cada etapa
+            del desafío, compartiendo experiencia y conocimiento.
           </p>
           <button
             onClick={scrollToMentors}

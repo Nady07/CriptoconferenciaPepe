@@ -40,7 +40,7 @@ const Carts = () => {
     });
 
     const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, "image/png")
+      canvas.toBlob(resolve, "image/png"),
     );
 
     if (!blob) return;
@@ -63,14 +63,14 @@ Participa en: https://spaceappssantacruz.web.app/`,
       }
     } else {
       alert(
-        "Tu navegador no soporta compartir imágenes. Descarga la imagen y compártela manualmente."
+        "Tu navegador no soporta compartir imágenes. Descarga la imagen y compártela manualmente.",
       );
     }
   };
 
   const shareOnSocial = (platform: string) => {
     const text = encodeURIComponent(
-      `🚀 ¡Mira mi credencial para Space Apps Challenge 2025! 🌌\nNos vemos en la hackathon! #SpaceApps`
+      `🚀 ¡Mira mi credencial para Space Apps Challenge 2025! 🌌\nNos vemos en la hackathon! #SpaceApps`,
     );
     const url = encodeURIComponent("https://spaceappssantacruz.web.app/");
     let shareUrl = "";
@@ -90,7 +90,7 @@ Participa en: https://spaceappssantacruz.web.app/`,
         break;
       case "instagram":
         alert(
-          "Instagram no permite compartir directo desde navegador, sube tu imagen manualmente."
+          "Instagram no permite compartir directo desde navegador, sube tu imagen manualmente.",
         );
         return;
     }

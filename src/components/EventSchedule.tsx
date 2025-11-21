@@ -1,17 +1,23 @@
-import { useState } from 'react';
-import { Activity, ScheduleDay } from '../types/scheduleData';
-import scheduleData from '../data/scheduleData.json';
+import { useState } from "react";
+import { Activity, ScheduleDay } from "../types/scheduleData";
+import scheduleData from "../data/scheduleData.json";
 
 const EventSchedule = () => {
   const currentSchedule: ScheduleDay = scheduleData.schedule[0];
-  const [activeSession, setActiveSession] = useState<'morning' | 'afternoon'>('morning');
-  
+  const [activeSession, setActiveSession] = useState<"morning" | "afternoon">(
+    "morning",
+  );
+
   if (!currentSchedule) {
     return (
       <section className="min-h-screen bg-[#17172D] text-white flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-white">No hay programación disponible</h2>
-          <p className="text-[#1753e2] mt-2">Próximamente se publicará el cronograma</p>
+          <h2 className="text-2xl font-bold text-white">
+            No hay programación disponible
+          </h2>
+          <p className="text-[#1753e2] mt-2">
+            Próximamente se publicará el cronograma
+          </p>
         </div>
       </section>
     );
@@ -20,13 +26,13 @@ const EventSchedule = () => {
   const { activities } = currentSchedule; // Se removió 'date' ya que no se usa
 
   // Dividir actividades en mañana y tarde
-  const morningActivities = activities.filter(activity => {
-    const hour = parseInt(activity.time.split(':')[0]);
+  const morningActivities = activities.filter((activity) => {
+    const hour = parseInt(activity.time.split(":")[0]);
     return hour < 17;
   });
 
-  const afternoonActivities = activities.filter(activity => {
-    const hour = parseInt(activity.time.split(':')[0]);
+  const afternoonActivities = activities.filter((activity) => {
+    const hour = parseInt(activity.time.split(":")[0]);
     return hour >= 17;
   });
 
@@ -34,43 +40,96 @@ const EventSchedule = () => {
   const CryptoBackground = () => (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Bitcoin Symbol */}
-      <svg className="absolute top-10 left-10 w-8 h-8 text-[#1753e2]/20" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
-        <path fill="currentColor" d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7z"/>
+      <svg
+        className="absolute top-10 left-10 w-8 h-8 text-[#1753e2]/20"
+        viewBox="0 0 24 24"
+      >
+        <path
+          fill="currentColor"
+          d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"
+        />
+        <path fill="currentColor" d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7z" />
       </svg>
-      
+
       {/* Blockchain Nodes */}
-      <svg className="absolute top-20 right-20 w-6 h-6 text-[#6769ac]/20" viewBox="0 0 24 24">
-        <circle cx="4" cy="12" r="2" fill="currentColor"/>
-        <circle cx="12" cy="12" r="2" fill="currentColor"/>
-        <circle cx="20" cy="12" r="2" fill="currentColor"/>
-        <line x1="6" y1="12" x2="10" y2="12" stroke="currentColor" strokeWidth="1"/>
-        <line x1="14" y1="12" x2="18" y2="12" stroke="currentColor" strokeWidth="1"/>
+      <svg
+        className="absolute top-20 right-20 w-6 h-6 text-[#6769ac]/20"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="4" cy="12" r="2" fill="currentColor" />
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <circle cx="20" cy="12" r="2" fill="currentColor" />
+        <line
+          x1="6"
+          y1="12"
+          x2="10"
+          y2="12"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <line
+          x1="14"
+          y1="12"
+          x2="18"
+          y2="12"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
       </svg>
 
       {/* Crypto Chart */}
-      <svg className="absolute bottom-20 left-20 w-8 h-8 text-[#6769ac]/20" viewBox="0 0 24 24">
-        <polyline points="3,14 7,10 11,14 15,8 19,12 21,10" fill="none" stroke="currentColor" strokeWidth="2"/>
+      <svg
+        className="absolute bottom-20 left-20 w-8 h-8 text-[#6769ac]/20"
+        viewBox="0 0 24 24"
+      >
+        <polyline
+          points="3,14 7,10 11,14 15,8 19,12 21,10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
       </svg>
 
       {/* Network */}
-      <svg className="absolute bottom-10 right-10 w-6 h-6 text-[#1753e2]/20" viewBox="0 0 24 24">
-        <circle cx="12" cy="6" r="2" fill="currentColor"/>
-        <circle cx="18" cy="12" r="2" fill="currentColor"/>
-        <circle cx="6" cy="12" r="2" fill="currentColor"/>
-        <circle cx="12" cy="18" r="2" fill="currentColor"/>
-        <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" strokeWidth="1"/>
-        <line x1="8.5" y1="10.5" x2="15.5" y2="13.5" stroke="currentColor" strokeWidth="1"/>
-        <line x1="8.5" y1="13.5" x2="15.5" y2="10.5" stroke="currentColor" strokeWidth="1"/>
+      <svg
+        className="absolute bottom-10 right-10 w-6 h-6 text-[#1753e2]/20"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="12" cy="6" r="2" fill="currentColor" />
+        <circle cx="18" cy="12" r="2" fill="currentColor" />
+        <circle cx="6" cy="12" r="2" fill="currentColor" />
+        <circle cx="12" cy="18" r="2" fill="currentColor" />
+        <line
+          x1="12"
+          y1="8"
+          x2="12"
+          y2="16"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <line
+          x1="8.5"
+          y1="10.5"
+          x2="15.5"
+          y2="13.5"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <line
+          x1="8.5"
+          y1="13.5"
+          x2="15.5"
+          y2="10.5"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
       </svg>
     </div>
   );
 
   // Componente para renderizar una actividad
   const ActivityItem = ({ activity }: { activity: Activity }) => (
-    <div 
-      className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/30 transition-all duration-200 hover:transform hover:scale-[1.01] backdrop-blur-sm"
-    >
+    <div className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/30 transition-all duration-200 hover:transform hover:scale-[1.01] backdrop-blur-sm">
       <div className="space-y-2">
         {/* Fila superior - Hora y Categoría */}
         <div className="flex justify-between items-center">
@@ -81,14 +140,14 @@ const EventSchedule = () => {
             {activity.category}
           </span>
         </div>
-        
+
         {/* Fila media - Título */}
         <div>
           <h3 className="text-white font-medium text-sm leading-tight">
             {activity.title}
           </h3>
         </div>
-        
+
         {/* Fila inferior - Speaker y Tipo */}
         <div className="flex justify-between items-center">
           {activity.speaker && (
@@ -110,21 +169,21 @@ const EventSchedule = () => {
     <div className="flex justify-center mb-6">
       <div className="bg-[#141427] rounded-xl p-1 flex border border-[#373C84]">
         <button
-          onClick={() => setActiveSession('morning')}
+          onClick={() => setActiveSession("morning")}
           className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
-            activeSession === 'morning'
-              ? 'bg-[#1753e2] text-white shadow-lg'
-              : 'text-[#6769ac] hover:text-white'
+            activeSession === "morning"
+              ? "bg-[#1753e2] text-white shadow-lg"
+              : "text-[#6769ac] hover:text-white"
           }`}
         >
           Sala principal
         </button>
         <button
-          onClick={() => setActiveSession('afternoon')}
+          onClick={() => setActiveSession("afternoon")}
           className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
-            activeSession === 'afternoon'
-              ? 'bg-[#1753e2] text-white shadow-lg'
-              : 'text-[#6769ac] hover:text-white'
+            activeSession === "afternoon"
+              ? "bg-[#1753e2] text-white shadow-lg"
+              : "text-[#6769ac] hover:text-white"
           }`}
         >
           Sala de talleres
@@ -134,9 +193,12 @@ const EventSchedule = () => {
   );
 
   return (
-    <section id="cronograma" className="min-h-screen bg-gradient-to-br from-[#17172D] to-[#191932] text-white relative overflow-hidden">
+    <section
+      id="cronograma"
+      className="min-h-screen bg-gradient-to-br from-[#17172D] to-[#191932] text-white relative overflow-hidden"
+    >
       <CryptoBackground />
-      
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
@@ -144,11 +206,11 @@ const EventSchedule = () => {
             <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
             <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
           </div>
-          
+
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Cronograma del Evento
           </h2>
-          
+
           <div className="flex items-center justify-center gap-4 text-sm text-[#6769ac]">
             <div className="flex items-center gap-1">
               <i className="bx bx-calendar text-xs"></i>
@@ -175,7 +237,7 @@ const EventSchedule = () => {
               ))}
             </div>
           </div>
-          
+
           {/* Columna derecha - Tarde */}
           <div className="flex-1">
             <div className="space-y-3 lg:pl-4">
@@ -188,15 +250,15 @@ const EventSchedule = () => {
 
         {/* Vista móvil - una columna con selector */}
         <div className="lg:hidden">
-          {activeSession === 'morning' && (
+          {activeSession === "morning" && (
             <div className="space-y-3">
               {morningActivities.map((activity, idx) => (
                 <ActivityItem key={idx} activity={activity} />
               ))}
             </div>
           )}
-          
-          {activeSession === 'afternoon' && (
+
+          {activeSession === "afternoon" && (
             <div className="space-y-3">
               {afternoonActivities.map((activity, idx) => (
                 <ActivityItem key={idx} activity={activity} />

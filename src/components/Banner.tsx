@@ -61,8 +61,16 @@ const EthereumSVG = () => (
       fill="none"
       filter="url(#ethGlow)"
     />
-    <path d="M40 8 L28 32 L40 40 Z" fill="url(#ethereumGradient)" opacity="0.6" />
-    <path d="M40 8 L52 32 L40 40 Z" fill="url(#ethereumGradient)" opacity="0.8" />
+    <path
+      d="M40 8 L28 32 L40 40 Z"
+      fill="url(#ethereumGradient)"
+      opacity="0.6"
+    />
+    <path
+      d="M40 8 L52 32 L40 40 Z"
+      fill="url(#ethereumGradient)"
+      opacity="0.8"
+    />
   </svg>
 );
 
@@ -90,10 +98,42 @@ const BlockchainSVG = () => (
       strokeWidth="1.5"
       fill="none"
     />
-    <rect x="15" y="15" width="10" height="10" rx="2" fill="url(#chainGradient)" opacity="0.7" />
-    <rect x="35" y="15" width="10" height="10" rx="2" fill="url(#chainGradient)" opacity="0.7" />
-    <rect x="15" y="35" width="10" height="10" rx="2" fill="url(#chainGradient)" opacity="0.7" />
-    <rect x="35" y="35" width="10" height="10" rx="2" fill="url(#chainGradient)" opacity="0.7" />
+    <rect
+      x="15"
+      y="15"
+      width="10"
+      height="10"
+      rx="2"
+      fill="url(#chainGradient)"
+      opacity="0.7"
+    />
+    <rect
+      x="35"
+      y="15"
+      width="10"
+      height="10"
+      rx="2"
+      fill="url(#chainGradient)"
+      opacity="0.7"
+    />
+    <rect
+      x="15"
+      y="35"
+      width="10"
+      height="10"
+      rx="2"
+      fill="url(#chainGradient)"
+      opacity="0.7"
+    />
+    <rect
+      x="35"
+      y="35"
+      width="10"
+      height="10"
+      rx="2"
+      fill="url(#chainGradient)"
+      opacity="0.7"
+    />
   </svg>
 );
 
@@ -149,7 +189,9 @@ const StatsCarousel = () => {
       <div className="hidden sm:grid grid-cols-4 gap-4 text-center max-w-2xl mx-auto">
         {stats.map((stat, i) => (
           <div key={i}>
-            <div className="text-xl font-bold text-[#ffffff]">{stat.number}</div>
+            <div className="text-xl font-bold text-[#ffffff]">
+              {stat.number}
+            </div>
             <div className="text-xs text-white/70">{stat.label}</div>
           </div>
         ))}
@@ -160,7 +202,9 @@ const StatsCarousel = () => {
         <div className="grid grid-cols-4 gap-4">
           {stats.map((stat, i) => (
             <div key={i} className="flex flex-col items-center p-2">
-              <div className="text-lg font-bold text-[#f4f4f4]">{stat.number}</div>
+              <div className="text-lg font-bold text-[#f4f4f4]">
+                {stat.number}
+              </div>
               <div className="text-xs text-white/70">{stat.label}</div>
             </div>
           ))}
@@ -173,7 +217,12 @@ const StatsCarousel = () => {
 // ======= Banner Principal =======
 const Banner = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
   // Countdown
   useEffect(() => {
@@ -188,7 +237,9 @@ const Banner = () => {
       }
       setTimeLeft({
         days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        hours: Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        ),
         minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
         seconds: Math.floor((distance % (1000 * 60)) / 1000),
       });
@@ -206,7 +257,7 @@ const Banner = () => {
   }, []);
 
   return (
-    <section className="relative flex items-center justify-center min-h-[90vh] px-4 py-8 sm:px-6 sm:py-12 overflow-hidden bg-[#111122]">
+    <section className="relative flex items-center justify-center min-h-[90vh] px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
       {/* Video de fondo */}
       <video
         ref={videoRef}
@@ -227,18 +278,18 @@ const Banner = () => {
       <BlockchainSVG />
 
       {/* Contenido */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
         {/* Izquierda */}
         <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
           <p className="text-[#8b8df2] text-xs sm:text-sm font-medium uppercase tracking-[0.15em] mb-2">
             El Evento cripto mas importante
           </p>
           <h2 className="text-lg sm:text-xl font-semibold text-white uppercase tracking-[0.08em] mb-2 opacity-90">
-            La Paz 
+            La Paz
           </h2>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f9f9ff] leading-tight mb-3">
             6ta Edición <br />
-            <span className="bg-gradient-to-r from-[#212259] to-[#6b6de8] text-transparent bg-clip-text">
+            <span className="inline-flex items-center gap-2 bg-gradient-to-r from-[#212259] to-[#6b6de8] text-transparent bg-clip-text">
               Criptoconferencia
             </span>
           </h1>
@@ -247,7 +298,10 @@ const Banner = () => {
           <div className="mb-4">
             <p className="text-sm sm:text-base font-medium">
               <span className="text-[#e1e2fb]">6 de diciembre</span>
-              <span className="text-[#fdeeee]"> — Campo ferial Chuquiago Marka</span>
+              <span className="text-[#fdeeee]">
+                {" "}
+                — Campo ferial Chuquiago Marka
+              </span>
             </p>
           </div>
 
@@ -287,7 +341,7 @@ const Banner = () => {
                 className="flex flex-col items-center justify-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-2 hover:border-[#8b8df2]/30 transition-all duration-300"
               >
                 <span className="text-lg sm:text-xl font-bold text-white mb-1">
-                  {String(value).padStart(2, '0')}
+                  {String(value).padStart(2, "0")}
                 </span>
                 <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#8b8df2]">
                   {label}

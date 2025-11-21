@@ -29,7 +29,7 @@ export interface Dev {
   herramientas_tecnologias: string[];
   experiencia_eventos: string;
   fortaleza: string;
-  taller_charla: string[];  
+  taller_charla: string[];
   dias_disponibles: string[];
   horarios_disponibles: string;
   asistido_eventos: string;

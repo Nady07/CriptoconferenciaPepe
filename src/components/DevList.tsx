@@ -17,7 +17,7 @@ const DevList = () => {
       dev.nombre_completo.toLowerCase().includes(searchQuery.toLowerCase()) ||
       dev.sobre_ti.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return matchesSearch ;
+    return matchesSearch;
   });
 
   // Cálculo paginación
@@ -48,14 +48,14 @@ const DevList = () => {
             focus:outline-none focus:ring-2 focus:ring-[#e1f529] transition duration-300"
           />
         </div>
-
       </div>
 
       {/* 👥 Lista de mentores */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {currentDevs.length ? (
-          currentDevs.map((dev) => <DevCard key={dev.id} dev={dev as unknown as Dev} />)
-          
+          currentDevs.map((dev) => (
+            <DevCard key={dev.id} dev={dev as unknown as Dev} />
+          ))
         ) : (
           <p className="col-span-full text-center text-[#e1f529] font-semibold text-lg">
             ⚠️ No se encontraron mentores con esos criterios.

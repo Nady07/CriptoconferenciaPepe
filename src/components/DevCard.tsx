@@ -17,7 +17,6 @@ const DevCard = ({ dev }: { dev: Dev }) => {
 
   return (
     <div className="w-full max-w-xs mx-auto relative overflow-hidden rounded-2xl p-6 border border-[#1a2661] bg-[#1A1E49] shadow-lg duration-300">
-
       {/* Fondo dinámico: estrellas, planetas y nave */}
       <div className="absolute inset-0 pointer-events-none">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +31,6 @@ const DevCard = ({ dev }: { dev: Dev }) => {
               opacity={Math.random() * 0.8 + 0.2}
             />
           ))}
-
 
           {/* Pequeña nave */}
           <polygon

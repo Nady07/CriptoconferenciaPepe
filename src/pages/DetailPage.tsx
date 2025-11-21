@@ -51,7 +51,9 @@ const DetailPage = () => {
       {/* Sección 1: Imagen y Datos Personales */}
       <div className="flex flex-col sm:flex-row items-center space-y-6 sm:space-y-0 sm:space-x-8 mb-8 p-6 rounded-lg bg-gradient-to-r from-blue-500 via-teal-500 to-indigo-500 text-white dark:bg-gradient-to-r dark:from-indigo-600 dark:via-teal-500 dark:to-blue-500 shadow-xl transform ease-in-out">
         <img
-          src={dev.fotografia || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"}
+          src={
+            dev.fotografia || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"
+          }
           alt={`Fotografía de ${dev.nombre_completo}`}
           className="w-32 h-32 rounded-full border-4 border-white dark:border-gray-700 shadow-lg hover:scale-105 transition-transform duration-300 ease-in-out"
         />
@@ -64,15 +66,21 @@ const DetailPage = () => {
 
       {/* Sección 2: Biografía */}
       <section className="mb-6">
-        <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Sobre mí</h2>
-        <p className="text-lg text-gray-600 dark:text-gray-300">{dev.sobre_ti}</p>
+        <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+          Sobre mí
+        </h2>
+        <p className="text-lg text-gray-600 dark:text-gray-300">
+          {dev.sobre_ti}
+        </p>
       </section>
 
       {/* Sección 3: Información Académica y Trabajo */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
         {/* Estudios */}
         <section className="space-y-2 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200">Estudios</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200">
+            Estudios
+          </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300">
             {dev.estudios.carrera} - {dev.estudios.universidad}
           </p>
@@ -80,7 +88,9 @@ const DetailPage = () => {
 
         {/* Trabajo Actual */}
         <section className="space-y-2 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200">Trabajo Actual</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200">
+            Trabajo Actual
+          </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300">
             {dev.trabajo.cargo} en {dev.trabajo.empresa}
           </p>
@@ -90,7 +100,9 @@ const DetailPage = () => {
       {/* Sección 4: Áreas de Colaboración y Experiencia */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
         <section className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Áreas de Colaboración</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+            Áreas de Colaboración
+          </h2>
           <ul className="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-300">
             {dev.area_colaboracion.map((area, index) => (
               <li key={index}>{area}</li>
@@ -99,7 +111,9 @@ const DetailPage = () => {
         </section>
 
         <section className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Áreas de Experiencia</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+            Áreas de Experiencia
+          </h2>
           <ul className="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-300">
             {dev.experiencia_areas.map((area, index) => (
               <li key={index}>{area}</li>
@@ -111,7 +125,9 @@ const DetailPage = () => {
       {/* Sección 5: Habilidades y Herramientas */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <section className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Habilidades Blandas</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+            Habilidades Blandas
+          </h2>
           <div className="flex flex-wrap gap-4">
             {dev.habilidades_blandas.map((habilidad, index) => (
               <span
@@ -125,7 +141,9 @@ const DetailPage = () => {
         </section>
 
         <section className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-lg transform ease-in-out">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Herramientas y Tecnologías</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+            Herramientas y Tecnologías
+          </h2>
           <div className="flex flex-wrap gap-4">
             {dev.herramientas_tecnologias.map((tech, index) => (
               <div
@@ -143,11 +161,15 @@ const DetailPage = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <section className="space-y-6 p-6 rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 transform ease-in-out">
           <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-3">
-            <i className="bx bx-calendar text-2xl text-indigo-500"></i> Días Disponibles
+            <i className="bx bx-calendar text-2xl text-indigo-500"></i> Días
+            Disponibles
           </h2>
           <ul className="list-none space-y-3">
             {dev.dias_disponibles.map((dia, index) => (
-              <li key={index} className="flex items-center text-gray-600 dark:text-gray-300 text-lg">
+              <li
+                key={index}
+                className="flex items-center text-gray-600 dark:text-gray-300 text-lg"
+              >
                 <i className="bx bx-check-circle text-green-500 mr-3 text-xl"></i>
                 {dia}
               </li>
@@ -157,7 +179,8 @@ const DetailPage = () => {
 
         <section className="space-y-6 p-6 rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 transform ease-in-out">
           <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-3">
-            <i className="bx bx-time text-2xl text-indigo-500"></i> Horarios Disponibles
+            <i className="bx bx-time text-2xl text-indigo-500"></i> Horarios
+            Disponibles
           </h2>
           <p className="flex items-center gap-3 text-gray-600 dark:text-gray-300 text-lg">
             <i className="bx bx-alarm text-yellow-500 text-xl"></i>

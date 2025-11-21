@@ -22,19 +22,14 @@
     },
     "fotografia": "./mentores/ValeriaIzquierdo.jpg",
     "area_colaboracion": "Ciencias e Ingeniería",
-    "experiencia_areas": [
-      "Docencia",
-      "Mecatrónica"
-    ],
+    "experiencia_areas": ["Docencia", "Mecatrónica"],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
     "herramientas_tecnologias": [],
     "experiencia_eventos": "",
     "fortaleza": "Capacidad de guiar y formar en proyectos técnicos.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Domingo"
-    ],
+    "dias_disponibles": ["Domingo"],
     "horarios_disponibles": "Todo el día",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -84,10 +79,7 @@
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad de crear soluciones innovadoras con enfoque en cliente.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado",
-      "Domingo"
-    ],
+    "dias_disponibles": ["Sábado", "Domingo"],
     "horarios_disponibles": "Todo el fin de semana",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -116,23 +108,14 @@
     },
     "fotografia": "./mentores/JosueLemus.jpg",
     "area_colaboracion": "Software/Computacionales",
-    "experiencia_areas": [
-      "Frontend Web",
-      "Frontend Mobile"
-    ],
+    "experiencia_areas": ["Frontend Web", "Frontend Mobile"],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "React",
-      "Flutter"
-    ],
+    "herramientas_tecnologias": ["React", "Flutter"],
     "experiencia_eventos": "",
     "fortaleza": "Enfoque en la experiencia de usuario.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado",
-      "Domingo"
-    ],
+    "dias_disponibles": ["Sábado", "Domingo"],
     "horarios_disponibles": "Sábado desde mediodía / Domingo hasta mediodía",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -161,25 +144,14 @@
     },
     "fotografia": "./mentores/HaroldRomero.jpg",
     "area_colaboracion": "Software/Computacionales",
-    "experiencia_areas": [
-      "Backend",
-      "IA",
-      "Flutter",
-      "DevOps"
-    ],
+    "experiencia_areas": ["Backend", "IA", "Flutter", "DevOps"],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "Flutter",
-      "Python"
-    ],
+    "herramientas_tecnologias": ["Flutter", "Python"],
     "experiencia_eventos": "",
     "fortaleza": "Desarrollo robusto y escalable.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado",
-      "Domingo"
-    ],
+    "dias_disponibles": ["Sábado", "Domingo"],
     "horarios_disponibles": "Sábado 11:30-21:00 / Domingo 09:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -218,16 +190,11 @@
     ],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "Python",
-      "Power BI"
-    ],
+    "herramientas_tecnologias": ["Python", "Power BI"],
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -256,25 +223,14 @@
     },
     "fotografia": "./mentores/DanielCueto.jpg",
     "area_colaboracion": "Software/Computacionales",
-    "experiencia_areas": [
-      "React",
-      "Node.js",
-      "SQL"
-    ],
+    "experiencia_areas": ["React", "Node.js", "SQL"],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "React",
-      "Node.js",
-      "SQL"
-    ],
+    "herramientas_tecnologias": ["React", "Node.js", "SQL"],
     "experiencia_eventos": "",
     "fortaleza": "Capacidad de desarrollo ágil con tecnologías modernas.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado",
-      "Domingo"
-    ],
+    "dias_disponibles": ["Sábado", "Domingo"],
     "horarios_disponibles": "Desde las 12:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -313,16 +269,11 @@
     ],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "React",
-      "Flutter"
-    ],
+    "herramientas_tecnologias": ["React", "Flutter"],
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -370,9 +321,7 @@
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -411,15 +360,11 @@
     ],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "Electronica"
-    ],
+    "herramientas_tecnologias": ["Electronica"],
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -458,18 +403,11 @@
     ],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "Figma",
-      "Canva",
-      "Github",
-      "Solidity"
-    ],
+    "herramientas_tecnologias": ["Figma", "Canva", "Github", "Solidity"],
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",
@@ -508,17 +446,11 @@
     ],
     "deseos_aprendizaje": "",
     "habilidades_blandas": [],
-    "herramientas_tecnologias": [
-      "Relaciones",
-      "Comunicación",
-      "Networking"
-    ],
+    "herramientas_tecnologias": ["Relaciones", "Comunicación", "Networking"],
     "experiencia_eventos": "Sí",
     "fortaleza": "Capacidad para integrar tecnología, innovación y negocio.",
     "taller_charla": "",
-    "dias_disponibles": [
-      "Sábado"
-    ],
+    "dias_disponibles": ["Sábado"],
     "horarios_disponibles": "09:00 a 21:00",
     "asistido_eventos": "",
     "conocimiento_comunidad": "",

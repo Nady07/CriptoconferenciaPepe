@@ -21,8 +21,6 @@ interface CustomerData {
   phone: string;
 }
 const products: Product[] = [
-
-  
   //   {
   //   id: 6,
   //   name: "PAQUETE RACIÓN",
@@ -63,12 +61,13 @@ const products: Product[] = [
   //      "../merch/centauri.png",
   //   ]
   // },
-  
+
   {
     id: 1,
     name: "Polera Space Edition",
     description: "Polera de algodón edición especial",
-    longDescription: "Polera de algodón 100% con diseño exclusivo. Disponible en tallas S, M, L y XXL. Corte unisex y estampado de larga duración.",
+    longDescription:
+      "Polera de algodón 100% con diseño exclusivo. Disponible en tallas S, M, L y XXL. Corte unisex y estampado de larga duración.",
     price: 60,
     // stock: {
     //   "Talla S": 7,
@@ -101,49 +100,43 @@ const products: Product[] = [
     id: 3,
     name: "Gorra Space Crew",
     description: "Gorra edición limitada",
-    longDescription: "Gorra ajustable con diseño bordado Space Crew. Material resistente, ideal para uso diario.",
+    longDescription:
+      "Gorra ajustable con diseño bordado Space Crew. Material resistente, ideal para uso diario.",
     price: 40,
     // stock: {
     //   "Única": 1,
     // },
-    images: [
-              "../merch/Gorra.jpg",
-    ],
+    images: ["../merch/Gorra.jpg"],
   },
   {
     id: 4,
     name: "Tazas Space Apps",
     description: "Tazas de colección 2023 y 2025",
-    longDescription: "Tazas de cerámica de 350ml, resistentes al microondas y lavavajillas. Diseños exclusivos de Space Apps Challenge.",
+    longDescription:
+      "Tazas de cerámica de 350ml, resistentes al microondas y lavavajillas. Diseños exclusivos de Space Apps Challenge.",
     price: 35,
     // stock: {
     //   "Taza 2023": 1,
     //   "Taza 2025": 0,
     // },
-    images: [
-        "../merch/Taza.jpg",
-    ],
+    images: ["../merch/Taza.jpg"],
     options: ["Taza 2023", "Taza 2025"],
   },
   {
     id: 5,
     name: "Stickers Espaciales",
     description: "Pack de stickers",
-    longDescription: "Stickers de vinilo resistentes al agua y de larga duración. Incluye opción de pack de 3 o unidad individual.",
+    longDescription:
+      "Stickers de vinilo resistentes al agua y de larga duración. Incluye opción de pack de 3 o unidad individual.",
     price: 3, // precio base
     // stock: {
     //   "Pack de 3": 500,
     //   "Sticker individual": 100,
     // },
-    images: [
-       "../merch/stickers.jpg",
-    ],
+    images: ["../merch/stickers.jpg"],
     options: ["Pack de 3", "Sticker individual"],
   },
-
 ];
-
-
 
 const ProductCard = ({
   product,
@@ -154,7 +147,7 @@ const ProductCard = ({
 }) => {
   const [currentImage, setCurrentImage] = useState(0);
   const [selectedOption, setSelectedOption] = useState(
-    product.options ? product.options[0] : undefined
+    product.options ? product.options[0] : undefined,
   );
   const [showFullDescription, setShowFullDescription] = useState(false);
 
@@ -163,36 +156,39 @@ const ProductCard = ({
   };
   const prevImage = () => {
     setCurrentImage(
-      (prev) => (prev - 1 + product.images.length) % product.images.length
+      (prev) => (prev - 1 + product.images.length) % product.images.length,
     );
   };
 
   return (
-
     <div className="bg-[#0B0F33] rounded-xl shadow-lg p-6 flex flex-col items-center border-2 border-[#1E2148] hover:border-[#e1f529] transition-all duration-300 max-w-xs mx-auto relative group overflow-hidden">
-    
-
-    
       {/* Decoración espacial SVG */}
-      <svg 
+      <svg
         className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-10 group-hover:opacity-20 transition-opacity duration-500"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
-        <pattern id="stars" x="0" y="0" width="1" height="1" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.5" fill="#e1f529" opacity="0.8"/>
-          <circle cx="15" cy="15" r="0.8" fill="#e1f529" opacity="0.5"/>
-          <circle cx="30" cy="5" r="0.3" fill="#e1f529" opacity="0.9"/>
-          <circle cx="25" cy="35" r="0.7" fill="#e1f529" opacity="0.6"/>
-          <circle cx="10" cy="25" r="0.4" fill="#e1f529" opacity="0.7"/>
+        <pattern
+          id="stars"
+          x="0"
+          y="0"
+          width="1"
+          height="1"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1" cy="1" r="0.5" fill="#e1f529" opacity="0.8" />
+          <circle cx="15" cy="15" r="0.8" fill="#e1f529" opacity="0.5" />
+          <circle cx="30" cy="5" r="0.3" fill="#e1f529" opacity="0.9" />
+          <circle cx="25" cy="35" r="0.7" fill="#e1f529" opacity="0.6" />
+          <circle cx="10" cy="25" r="0.4" fill="#e1f529" opacity="0.7" />
         </pattern>
-        <rect x="0" y="0" width="100" height="100" fill="url(#stars)"/>
+        <rect x="0" y="0" width="100" height="100" fill="url(#stars)" />
       </svg>
 
-  {/* Precio arriba */}
-  <div className="absolute top-2 left-2 bg-[#e1f529] text-black text-sm font-bold px-3 py-1 rounded-full z-20">
-    Bs {product.price.toFixed(2)}
-  </div>
+      {/* Precio arriba */}
+      <div className="absolute top-2 left-2 bg-[#e1f529] text-black text-sm font-bold px-3 py-1 rounded-full z-20">
+        Bs {product.price.toFixed(2)}
+      </div>
 
       <div className="relative w-56 h-56 z-10">
         <img
@@ -224,7 +220,10 @@ const ProductCard = ({
         )}
       </div>
 
-      <h3 className="mt-4 text-2xl font-bold text-white text-center truncate w-full" title={product.name}>
+      <h3
+        className="mt-4 text-2xl font-bold text-white text-center truncate w-full"
+        title={product.name}
+      >
         {product.name}
       </h3>
 
@@ -232,7 +231,7 @@ const ProductCard = ({
         {showFullDescription && product.longDescription ? (
           <>
             <p className="text-justify">{product.longDescription}</p>
-            <button 
+            <button
               onClick={() => setShowFullDescription(false)}
               className="text-[#e1f529] text-xs mt-1 hover:underline focus:outline-none"
             >
@@ -243,7 +242,7 @@ const ProductCard = ({
           <>
             <p className="line-clamp-2">{product.description}</p>
             {product.longDescription && (
-              <button 
+              <button
                 onClick={() => setShowFullDescription(true)}
                 className="text-[#e1f529] text-xs mt-1 hover:underline focus:outline-none"
               >
@@ -264,7 +263,12 @@ const ProductCard = ({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M1 1L6 6L11 1" stroke="#e1f529" strokeWidth="2" strokeLinecap="round"/>
+            <path
+              d="M1 1L6 6L11 1"
+              stroke="#e1f529"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           </svg>
           <select
             className="mt-1 border border-[#1E2148] rounded-lg px-4 py-2 w-full text-white bg-[#121744] focus:outline-none focus:ring-2 focus:ring-[#e1f529] transition-all appearance-none pr-8 cursor-pointer"
@@ -296,26 +300,27 @@ const ProductCard = ({
   );
 };
 
-const CustomerForm = ({ 
+const CustomerForm = ({
   onSubmit,
-  onCancel
+  onCancel,
 }: {
   onSubmit: (data: CustomerData) => void;
   onCancel: () => void;
 }) => {
   const [formData, setFormData] = useState<CustomerData>({
-    name: '',
-    phone: '',
+    name: "",
+    phone: "",
   });
 
   const [errors, setErrors] = useState<Partial<CustomerData>>({});
 
   const validate = (): boolean => {
     const newErrors: Partial<CustomerData> = {};
-    
-    if (!formData.name.trim()) newErrors.name = 'Nombre es requerido';
-    if (!formData.phone.trim()) newErrors.phone = 'Teléfono es requerido';
-    else if (!/^[0-9]{7,15}$/.test(formData.phone)) newErrors.phone = 'Teléfono inválido';
+
+    if (!formData.name.trim()) newErrors.name = "Nombre es requerido";
+    if (!formData.phone.trim()) newErrors.phone = "Teléfono es requerido";
+    else if (!/^[0-9]{7,15}$/.test(formData.phone))
+      newErrors.phone = "Teléfono inválido";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -329,25 +334,30 @@ const CustomerForm = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
       <div className="bg-[#121744] rounded-xl p-6 max-w-md w-full border-2 border-[#e1f529] relative">
-        <button 
+        <button
           onClick={onCancel}
           className="absolute top-4 right-4 text-[#a3b1c6] hover:text-[#e1f529]"
           aria-label="Cerrar formulario"
         >
           <i className="bx bx-x text-2xl" />
         </button>
-        
-        <h3 className="text-2xl font-bold text-[#e1f529] mb-4">Datos del Cliente</h3>
-        
+
+        <h3 className="text-2xl font-bold text-[#e1f529] mb-4">
+          Datos del Cliente
+        </h3>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[#a3b1c6] mb-1">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-[#a3b1c6] mb-1"
+            >
               Nombre Completo *
             </label>
             <input
@@ -356,14 +366,19 @@ const CustomerForm = ({
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className={`w-full bg-[#0B0F33] border ${errors.name ? 'border-red-500' : 'border-[#1E2148]'} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#e1f529]`}
+              className={`w-full bg-[#0B0F33] border ${errors.name ? "border-red-500" : "border-[#1E2148]"} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#e1f529]`}
               placeholder="Ej: Juan Pérez"
             />
-            {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
+            {errors.name && (
+              <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+            )}
           </div>
-          
+
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-[#a3b1c6] mb-1">
+            <label
+              htmlFor="phone"
+              className="block text-sm font-medium text-[#a3b1c6] mb-1"
+            >
               Teléfono/Celular *
             </label>
             <input
@@ -372,13 +387,14 @@ const CustomerForm = ({
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className={`w-full bg-[#0B0F33] border ${errors.phone ? 'border-red-500' : 'border-[#1E2148]'} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#e1f529]`}
+              className={`w-full bg-[#0B0F33] border ${errors.phone ? "border-red-500" : "border-[#1E2148]"} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#e1f529]`}
               placeholder="Ej: 71234567"
             />
-            {errors.phone && <p className="mt-1 text-sm text-red-500">{errors.phone}</p>}
+            {errors.phone && (
+              <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+            )}
           </div>
-          
-          
+
           <div className="flex justify-end space-x-3 pt-2">
             <button
               type="button"
@@ -405,7 +421,7 @@ const OrderConfirmation = ({
   cart,
   total,
   onClose,
-  onConfirm
+  onConfirm,
 }: {
   customerData: CustomerData;
   cart: CartItem[];
@@ -416,35 +432,47 @@ const OrderConfirmation = ({
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
       <div className="bg-[#121744] rounded-xl p-6 max-w-md w-full border-2 border-[#e1f529] relative">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-[#a3b1c6] hover:text-[#e1f529]"
           aria-label="Cerrar confirmación"
         >
           <i className="bx bx-x text-2xl" />
         </button>
-        
+
         <div className="text-center mb-6">
           <i className="bx bx-check-circle text-6xl text-[#e1f529] mb-4" />
-          <h3 className="text-2xl font-bold text-white mb-2">¡Confirmar Pedido!</h3>
-          <p className="text-[#a3b1c6]">Revisa que tus datos sean correctos antes de continuar</p>
+          <h3 className="text-2xl font-bold text-white mb-2">
+            ¡Confirmar Pedido!
+          </h3>
+          <p className="text-[#a3b1c6]">
+            Revisa que tus datos sean correctos antes de continuar
+          </p>
         </div>
-        
+
         <div className="bg-[#0B0F33] rounded-lg p-4 mb-6">
           <h4 className="font-bold text-[#e1f529] mb-2">Datos del Cliente:</h4>
-          <p className="text-white"><span className="text-[#a3b1c6]">Nombre:</span> {customerData.name}</p>
-          <p className="text-white"><span className="text-[#a3b1c6]">Teléfono:</span> {customerData.phone}</p>
+          <p className="text-white">
+            <span className="text-[#a3b1c6]">Nombre:</span> {customerData.name}
+          </p>
+          <p className="text-white">
+            <span className="text-[#a3b1c6]">Teléfono:</span>{" "}
+            {customerData.phone}
+          </p>
         </div>
-        
+
         <div className="bg-[#0B0F33] rounded-lg p-4 mb-6">
           <h4 className="font-bold text-[#e1f529] mb-2">Resumen del Pedido:</h4>
           <ul className="space-y-2 max-h-40 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-[#e1f529]/50 scrollbar-track-transparent">
             {cart.map((item, index) => (
               <li key={index} className="flex justify-between">
                 <span className="text-white">
-                  {item.product.name} {item.option && `(${item.option})`} × {item.quantity}
+                  {item.product.name} {item.option && `(${item.option})`} ×{" "}
+                  {item.quantity}
                 </span>
-                <span className="text-[#e1f529]">{(item.product.price * item.quantity).toFixed(2)} Bs</span>
+                <span className="text-[#e1f529]">
+                  {(item.product.price * item.quantity).toFixed(2)} Bs
+                </span>
               </li>
             ))}
           </ul>
@@ -455,43 +483,42 @@ const OrderConfirmation = ({
             </p>
           </div>
         </div>
-        
-<div className="flex justify-center mt-6 text-center">
-  <button
-    onClick={onConfirm}
-    className="relative inline-flex items-center px-6 py-3 bg-[#e1f529] text-black font-bold rounded-lg transition-all duration-300 hover:brightness-110 group"
-  >
-    <span className="flex items-center space-x-2 group-[.loading]:opacity-0 transition-opacity duration-200">
-      <i className="bx bxl-whatsapp text-xl" />
-      <span>Completar por WhatsApp</span>
-    </span>
 
-    {/* Spinner animado en estado loading (simulado solo visual) */}
-    <span className="absolute inset-0 flex items-center justify-center opacity-0 group-[.loading]:opacity-100 transition-opacity duration-200">
-      <svg
-        className="animate-spin h-5 w-5 text-black"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <circle
-          className="opacity-25"
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="currentColor"
-          strokeWidth="4"
-        />
-        <path
-          className="opacity-75"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16 8 8 0 01-8-8z"
-        />
-      </svg>
-    </span>
-  </button>
-</div>
+        <div className="flex justify-center mt-6 text-center">
+          <button
+            onClick={onConfirm}
+            className="relative inline-flex items-center px-6 py-3 bg-[#e1f529] text-black font-bold rounded-lg transition-all duration-300 hover:brightness-110 group"
+          >
+            <span className="flex items-center space-x-2 group-[.loading]:opacity-0 transition-opacity duration-200">
+              <i className="bx bxl-whatsapp text-xl" />
+              <span>Completar por WhatsApp</span>
+            </span>
 
+            {/* Spinner animado en estado loading (simulado solo visual) */}
+            <span className="absolute inset-0 flex items-center justify-center opacity-0 group-[.loading]:opacity-100 transition-opacity duration-200">
+              <svg
+                className="animate-spin h-5 w-5 text-black"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16 8 8 0 01-8-8z"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -500,31 +527,31 @@ const OrderConfirmation = ({
 const ShopPage = () => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     // Cargar carrito desde localStorage al inicializar
-    if (typeof window !== 'undefined') {
-      const savedCart = localStorage.getItem('nasaSpaceAppsCart');
+    if (typeof window !== "undefined") {
+      const savedCart = localStorage.getItem("nasaSpaceAppsCart");
       return savedCart ? JSON.parse(savedCart) : [];
     }
     return [];
   });
-  
+
   const [showCustomerForm, setShowCustomerForm] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [customerData, setCustomerData] = useState<CustomerData>({
-    name: '',
-    phone: '',
+    name: "",
+    phone: "",
   });
 
   // Persistir carrito en localStorage cuando cambia
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nasaSpaceAppsCart', JSON.stringify(cart));
+    if (typeof window !== "undefined") {
+      localStorage.setItem("nasaSpaceAppsCart", JSON.stringify(cart));
     }
   }, [cart]);
 
   const addToCart = (product: Product, option?: string) => {
     setCart((currentCart) => {
       const index = currentCart.findIndex(
-        (item) => item.product.id === product.id && item.option === option
+        (item) => item.product.id === product.id && item.option === option,
       );
       if (index >= 0) {
         const updated = [...currentCart];
@@ -541,9 +568,9 @@ const ShopPage = () => {
         .map((item) =>
           item.product.id === productId && item.option === option
             ? { ...item, quantity: item.quantity - 1 }
-            : item
+            : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
 
@@ -557,18 +584,23 @@ const ShopPage = () => {
     const message = `¡Hola! Quiero hacer mi pedido de NASA Space Apps 2025:\n\n${cart
       .map(
         (item) =>
-          `➤ ${item.product.name}${item.option ? ` (${item.option})` : ""} - ${item.quantity} unidad(es) - ${(item.product.price * item.quantity).toFixed(2)} Bs`
+          `➤ ${item.product.name}${item.option ? ` (${item.option})` : ""} - ${item.quantity} unidad(es) - ${(item.product.price * item.quantity).toFixed(2)} Bs`,
       )
-      .join("\n")}\n\n*Total a pagar: ${total.toFixed(2)} Bs*\n\nMis datos:\n- Nombre: ${customerData.name}\n- \n- Teléfono: ${customerData.phone}\n- \n\n¡Gracias!`;
-    
-    window.open(`https://wa.me/59178718836?text=${encodeURIComponent(message)}`, '_blank');
+      .join(
+        "\n",
+      )}\n\n*Total a pagar: ${total.toFixed(2)} Bs*\n\nMis datos:\n- Nombre: ${customerData.name}\n- \n- Teléfono: ${customerData.phone}\n- \n\n¡Gracias!`;
+
+    window.open(
+      `https://wa.me/59178718836?text=${encodeURIComponent(message)}`,
+      "_blank",
+    );
     setShowConfirmation(false);
     setCart([]);
   };
 
   const total = cart.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
-    0
+    0,
   );
 
   return (
@@ -576,7 +608,7 @@ const ShopPage = () => {
       {/* Fondo espacial decorativo */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         {[...Array(20)].map((_, i) => (
-          <div 
+          <div
             key={i}
             className="absolute rounded-full bg-[#e1f529] opacity-20 animate-float"
             style={{
@@ -585,7 +617,7 @@ const ShopPage = () => {
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
               animationDuration: `${Math.random() * 50 + 30}s`,
-              animationDelay: `${Math.random() * 10}s`
+              animationDelay: `${Math.random() * 10}s`,
             }}
           />
         ))}
@@ -601,18 +633,17 @@ const ShopPage = () => {
             <br className="md:hidden" />
             <span className="text-white"> Tienda Oficial</span>
           </h1>
-          
+
           <div className="mt-4 flex justify-center md:justify-start">
             <div className="w-12 h-1 bg-[#e1f529] rounded-full"></div>
             <div className="w-12 h-1 bg-[#e1f529] rounded-full mx-2"></div>
             <div className="w-12 h-1 bg-[#e1f529] rounded-full"></div>
           </div>
 
-<p className="mt-6 text-[#a3b1c6] text-center md:text-left max-w-2xl leading-relaxed">
-  ¡Explora Space Apps 2025!  
-  Productos exclusivos, entrega oficial el 4 y 5 de octubre.
-</p>
-
+          <p className="mt-6 text-[#a3b1c6] text-center md:text-left max-w-2xl leading-relaxed">
+            ¡Explora Space Apps 2025! Productos exclusivos, entrega oficial el 4
+            y 5 de octubre.
+          </p>
         </div>
 
         {products.map((product) => (
@@ -622,10 +653,6 @@ const ShopPage = () => {
             onAddToCart={addToCart}
           />
         ))}
-
-
-
-
       </section>
 
       {/* Carrito */}
@@ -636,9 +663,12 @@ const ShopPage = () => {
         <div className="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-[#e1f529] flex items-center justify-center text-black font-bold text-xl shadow-lg">
           {cart.reduce((sum, item) => sum + item.quantity, 0)}
         </div>
-        
+
         <h2 className="text-2xl md:text-2xl font-extrabold mb-6 text-[#e1f529] tracking-wide flex items-center space-x-1">
-          <i className="bx bx-cart-alt text-[#e1f529] text-3xl md:text-4xl" aria-hidden="true"></i>
+          <i
+            className="bx bx-cart-alt text-[#e1f529] text-3xl md:text-4xl"
+            aria-hidden="true"
+          ></i>
           <span>Tu Carrito Espacial</span>
         </h2>
 
@@ -651,56 +681,58 @@ const ShopPage = () => {
           </div>
         ) : (
           <>
-           <ul className="space-y-3 overflow-visible">
+            <ul className="space-y-3 overflow-visible">
               {cart.map(({ product, option, quantity }, idx) => (
                 <li
                   key={idx}
                   className="flex justify-between items-center border-b border-[#1E2148] pb-3 last:border-0 group"
                 >
-<div className="flex items-center justify-between bg-[#08103F] p-2 md:p-2 rounded-xl shadow-md">
-  <div className="flex items-center space-x-2">
-    {/* Imagen del producto con fondo oscuro elegante */}
-    <div className="w-20 h-20 bg-[#0B133E] flex items-center justify-center shadow-inner">
-      <img 
-        src={product.images[0]} 
-        alt={product.name}
-        className="w-10 h-10 object-contain rounded-full"
-      />
-    </div>
+                  <div className="flex items-center justify-between bg-[#08103F] p-2 md:p-2 rounded-xl shadow-md">
+                    <div className="flex items-center space-x-2">
+                      {/* Imagen del producto con fondo oscuro elegante */}
+                      <div className="w-20 h-20 bg-[#0B133E] flex items-center justify-center shadow-inner">
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="w-10 h-10 object-contain rounded-full"
+                        />
+                      </div>
 
-    {/* Info del producto */}
-    <div>
-      <p className="font-semibold text-white text-sm md:text-base">
-        {product.name}
-        {option && (
-          <span className="text-[#9ca3af] font-normal text-xs block md:inline md:ml-2">
-            ({option})
-          </span>
-        )}
-      </p>
-      <p className="text-[#a3b1c6] text-xs mt-1">
-        {quantity} × {product.price.toFixed(2)} Bs
-      </p>
-    </div>
-  </div>
+                      {/* Info del producto */}
+                      <div>
+                        <p className="font-semibold text-white text-sm md:text-base">
+                          {product.name}
+                          {option && (
+                            <span className="text-[#9ca3af] font-normal text-xs block md:inline md:ml-2">
+                              ({option})
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[#a3b1c6] text-xs mt-1">
+                          {quantity} × {product.price.toFixed(2)} Bs
+                        </p>
+                      </div>
+                    </div>
 
-  {/* Precio total y botón eliminar */}
-  <div className="flex items-center space-x-2">
-    <p className="font-bold text-[#e1f529] text-sm md:text-base min-w-[60px] md:min-w-[70px] text-right">
-      {(product.price * quantity).toFixed(2)} Bs
-    </p>
+                    {/* Precio total y botón eliminar */}
+                    <div className="flex items-center space-x-2">
+                      <p className="font-bold text-[#e1f529] text-sm md:text-base min-w-[60px] md:min-w-[70px] text-right">
+                        {(product.price * quantity).toFixed(2)} Bs
+                      </p>
 
-    <button
-      onClick={() => removeFromCart(product.id, option)}
-      className="text-red-400 hover:text-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 rounded p-1 transition-all"
-      aria-label={`Eliminar uno de ${product.name} ${option ?? ""}`}
-      title="Eliminar uno"
-    >
-      <i className="bx bx-trash text-xl" aria-hidden="true"></i>
-    </button>
-  </div>
-</div>
-
+                      <button
+                        onClick={() => removeFromCart(product.id, option)}
+                        className="text-red-400 hover:text-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 rounded p-1 transition-all"
+                        aria-label={`Eliminar uno de ${product.name} ${option ?? ""}`}
+                        title="Eliminar uno"
+                      >
+                        <i
+                          className="bx bx-trash text-xl"
+                          aria-hidden="true"
+                        ></i>
+                      </button>
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -713,7 +745,9 @@ const ShopPage = () => {
                 </span>
               </div>
               <div className="flex justify-between items-center mt-4 pt-2 border-t border-[#1E2148]">
-                <span className="text-lg font-extrabold text-white">Total:</span>
+                <span className="text-lg font-extrabold text-white">
+                  Total:
+                </span>
                 <span className="text-xl font-extrabold text-[#e1f529]">
                   {total.toFixed(2)} Bs
                 </span>
@@ -729,23 +763,22 @@ const ShopPage = () => {
               <span>Finalizar Compra</span>
             </button>
 
-<div className="mt-4 flex justify-center">
-  <button
-    onClick={() => setCart([])}
-    className="inline-flex items-center space-x-2 text-sm font-medium text-[#a3b1c6] hover:text-[#e1f529] hover:underline transition-colors duration-200 focus:outline-none"
-  >
-    <i className="bx bx-trash text-base" />
-    <span>Vaciar carrito</span>
-  </button>
-</div>
-
+            <div className="mt-4 flex justify-center">
+              <button
+                onClick={() => setCart([])}
+                className="inline-flex items-center space-x-2 text-sm font-medium text-[#a3b1c6] hover:text-[#e1f529] hover:underline transition-colors duration-200 focus:outline-none"
+              >
+                <i className="bx bx-trash text-base" />
+                <span>Vaciar carrito</span>
+              </button>
+            </div>
           </>
         )}
       </aside>
 
       {/* Formulario de datos del cliente */}
       {showCustomerForm && (
-        <CustomerForm 
+        <CustomerForm
           onSubmit={handleCustomerSubmit}
           onCancel={() => setShowCustomerForm(false)}
         />

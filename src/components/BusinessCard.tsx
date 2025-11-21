@@ -7,7 +7,8 @@ const BusinessCard = ({ dev }: { dev: Dev }) => {
   // Efecto para manejar la carga de la imagen
   useEffect(() => {
     const img = new Image();
-    img.src = dev.fotografia || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"; // Imagen por defecto si no hay foto
+    img.src =
+      dev.fotografia || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"; // Imagen por defecto si no hay foto
     img.onload = () => setImageLoaded(true);
   }, [dev.fotografia]);
 
@@ -46,7 +47,10 @@ const BusinessCard = ({ dev }: { dev: Dev }) => {
         <div className="w-20 h-20 rounded-full overflow-hidden mb-0">
           {imageLoaded ? (
             <img
-              src={dev.fotografia || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"} // Imagen por defecto si no hay foto
+              src={
+                dev.fotografia ||
+                "https://wtmsantacruz-135e0.web.app/logo/wtm.png"
+              } // Imagen por defecto si no hay foto
               alt={dev.nombre_completo}
               className="w-full h-full object-cover"
             />
@@ -66,7 +70,6 @@ const BusinessCard = ({ dev }: { dev: Dev }) => {
             .toLowerCase()
             .replace(/\b\w/g, (char) => char.toUpperCase())}
         </h2>
-
 
         {/* Skills Tech & Soft Skills */}
         <div className="text-xs text-[#00000] mb-4">
@@ -108,20 +111,19 @@ const BusinessCard = ({ dev }: { dev: Dev }) => {
       </div>
 
       {/* QR Code */}
-              <div className="absolute bottom-4 right-4 w-12 h-12 z-0">
-          {imageLoaded ? (
-            <img
-              src={dev.qr || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"} // Imagen por defecto si no hay foto
-              alt={dev.nombre_completo}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full bg-gray-300 flex items-center justify-center text-xs">
-              ...
-            </div>
-          )}
-        </div>
-
+      <div className="absolute bottom-4 right-4 w-12 h-12 z-0">
+        {imageLoaded ? (
+          <img
+            src={dev.qr || "https://wtmsantacruz-135e0.web.app/logo/wtm.png"} // Imagen por defecto si no hay foto
+            alt={dev.nombre_completo}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-300 flex items-center justify-center text-xs">
+            ...
+          </div>
+        )}
+      </div>
     </div>
   );
 };

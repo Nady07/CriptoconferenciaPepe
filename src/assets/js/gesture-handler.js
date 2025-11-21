@@ -56,7 +56,7 @@ AFRAME.registerComponent("gesture-handler", {
 
       this.scaleFactor = Math.min(
         Math.max(this.scaleFactor, this.data.minScale),
-        this.data.maxScale
+        this.data.maxScale,
       );
 
       this.el.object3D.scale.x = this.scaleFactor * this.initialScale.x;

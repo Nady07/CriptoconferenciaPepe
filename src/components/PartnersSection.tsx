@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 const Allies = [
   { name: "aeternam", logo: "../sponsors/aeternam.png" },
@@ -33,7 +33,7 @@ const AlliesSection = () => {
     if (isPaused && !isDragging) {
       timeoutRef.current = setTimeout(() => setIsPaused(false), 5000);
     }
-    
+
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
@@ -59,19 +59,19 @@ const AlliesSection = () => {
 
     // Calcular desplazamiento basado en el tiempo
     const scrollAmount = (deltaTime * speedRef.current) / 16; // Normalizar a 60fps
-    
+
     scrollPositionRef.current -= scrollAmount;
-    
+
     const container = scrollContainerRef.current;
     const totalWidth = container.scrollWidth / 3; // Porque tenemos 3 copias
-    
+
     // Reiniciar posición cuando haya desplazado una sección completa
     if (Math.abs(scrollPositionRef.current) >= totalWidth) {
       scrollPositionRef.current = 0;
     }
 
     container.style.transform = `translateX(${scrollPositionRef.current}px)`;
-    
+
     animationRef.current = requestAnimationFrame(animate);
   };
 
@@ -103,8 +103,7 @@ const AlliesSection = () => {
   };
 
   return (
-        <section className="w-full bg-gradient-to-br from-[#111122] via-[#1a1a33] to-[#222244] py-4 sm:py-6 px-2 text-white overflow-hidden relative">
-        
+    <section className="w-full bg-gradient-to-br from-[#111122] via-[#1a1a33] to-[#222244] py-4 sm:py-6 px-2 text-white overflow-hidden relative">
       {/* Título mínimo */}
       {/* <div className="max-w-6xl mx-auto text-center mb-4 sm:mb-6">
         <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
@@ -113,7 +112,7 @@ const AlliesSection = () => {
       </div> */}
 
       {/* Carrusel con cuadros 5% más grandes y espaciado compacto */}
-      <div 
+      <div
         className="relative w-full overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => {
@@ -126,12 +125,12 @@ const AlliesSection = () => {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div 
+        <div
           ref={scrollContainerRef}
           className="flex gap-2 sm:gap-3 md:gap-4 px-1 select-none"
           style={{
-            willChange: 'transform',
-            transition: isPaused ? 'none' : 'transform 0.1s linear'
+            willChange: "transform",
+            transition: isPaused ? "none" : "transform 0.1s linear",
           }}
         >
           {[...Allies, ...Allies, ...Allies].map((partner, index) => (

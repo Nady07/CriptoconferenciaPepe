@@ -6,7 +6,12 @@ export interface Speaker {
   empresa?: string;
   imagen: string;
   horario: string;
-  tipoEvento: "Conferencia" | "Panel" | "Inauguración" | "Networking" | "Clausura";
+  tipoEvento:
+    | "Conferencia"
+    | "Panel"
+    | "Inauguración"
+    | "Networking"
+    | "Clausura";
   descripcion?: string;
   redes?: {
     twitter?: string;

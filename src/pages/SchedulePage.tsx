@@ -4,7 +4,7 @@ const petImages = [
   "../models/anai.jpg",
   "../models/anai2.png",
   "../models/anai3.jpg",
-    "../models/anai4.jpg",
+  "../models/anai4.jpg",
 ];
 
 const SchedulePage = () => {
@@ -43,24 +43,26 @@ const SchedulePage = () => {
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#0b0f33] to-[#050824] text-white p-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-
         {/* Panel Historia */}
         <div className="p-8  flex flex-col space-y-6 relative overflow-hidden">
           <h1 className="text-3xl md:text-3xl font-extrabold text-[#e1f529] drop-shadow-xl text-center md:text-left">
             Conoce a Anaí 🚀
           </h1>
           <p className="text-[#cbd5e1] text-lg md:text-1xl">
-            Anaí es nuestra mascota oficial de Space Apps Santa Cruz 🪐🌌.
-            Una valiente tatú lista para explorar el universo y representar el
+            Anaí es nuestra mascota oficial de Space Apps Santa Cruz 🪐🌌. Una
+            valiente tatú lista para explorar el universo y representar el
             espíritu innovador y curioso de nuestra comunidad.
           </p>
           <p className="text-[#94a3b8] text-md md:text-lg">
-            Representa fuerza, agilidad y resiliencia para enfrentar desafíos, 
+            Representa fuerza, agilidad y resiliencia para enfrentar desafíos,
             ya sea en la Tierra o en el espacio. 🌍🌠
           </p>
           <p className="text-[#94a3b8] text-md md:text-lg">
             ¡Acompáñanos a descubrir nuevas fronteras junto a Anaí! Nos vemos el{" "}
-            <span className="font-semibold text-[#e1f529]">4 y 5 de Octubre</span>.
+            <span className="font-semibold text-[#e1f529]">
+              4 y 5 de Octubre
+            </span>
+            .
           </p>
 
           {/* Carrusel de imágenes */}
@@ -102,55 +104,61 @@ const SchedulePage = () => {
             Explorar en Realidad Aumentada
           </button> */}
         </div>
-
       </div>
 
-<br />
+      <br />
 
-{/* Sección de Video */}
-<div className="bg-gradient-to-tr from-[#121744] to-[#1a1f4a] p-10 rounded-3xl shadow-2xl 
-                grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative overflow-hidden">
+      {/* Sección de Video */}
+      <div
+        className="bg-gradient-to-tr from-[#121744] to-[#1a1f4a] p-10 rounded-3xl shadow-2xl 
+                grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative overflow-hidden"
+      >
+        {/* Texto a la izquierda */}
+        <div className="space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#e1f529] drop-shadow-md">
+            Mira nuestro video
+          </h2>
+          <p className="text-white/80 text-lg leading-relaxed">
+            Explora experiencias únicas, proyectos innovadores y tutoriales
+            diseñados por nuestra comunidad.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">
+              #Nasa
+            </span>
+            <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">
+              #Bolivia
+            </span>
+            <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">
+              #SantaCruz
+            </span>
+          </div>
+          <br />
+          <a
+            href="https://www.instagram.com/p/DArP2GiuL1S/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <button
+              className="px-6 py-3 bg-[#e1f529] text-[#121744] font-semibold rounded-xl shadow-lg 
+                     hover:scale-105 transition"
+            >
+              Ver más en Instagram →
+            </button>
+          </a>
+        </div>
 
-  {/* Texto a la izquierda */}
-  <div className="space-y-6">
-    <h2 className="text-3xl md:text-4xl font-extrabold text-[#e1f529] drop-shadow-md">
-      Mira nuestro video
-    </h2>
-    <p className="text-white/80 text-lg leading-relaxed">
-      Explora experiencias únicas, proyectos innovadores y tutoriales diseñados por nuestra comunidad.
-    </p>
-    <div className="flex flex-wrap gap-3">
-      <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">#Nasa</span>
-      <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">#Bolivia</span>
-            <span className="px-3 py-1 bg-[#e1f529]/20 text-[#e1f529] rounded-full text-sm">#SantaCruz</span>
-    </div>
-    <br />
-<a 
-  href="https://www.instagram.com/p/DArP2GiuL1S/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" 
-  target="_blank" 
-  rel="noopener noreferrer"
->
-  <button className="px-6 py-3 bg-[#e1f529] text-[#121744] font-semibold rounded-xl shadow-lg 
-                     hover:scale-105 transition">
-    Ver más en Instagram →
-  </button>
-</a>
-
-  </div>
-
-  {/* Video estilo celular */}
-  <div className="mx-auto w-[220px] sm:w-[280px] md:w-[300px] lg:w-[350px] aspect-[9/16] 
-                  rounded-3xl overflow-hidden border-2 border-[#e1f529] shadow-2xl">
-    <video
-      controls
-      className="w-full h-full object-cover"
-    >
-      <source src="/video/modelo3d.mp4" type="video/mp4" />
-      Tu navegador no soporta videos.
-    </video>
-  </div>
-</div>
-
+        {/* Video estilo celular */}
+        <div
+          className="mx-auto w-[220px] sm:w-[280px] md:w-[300px] lg:w-[350px] aspect-[9/16] 
+                  rounded-3xl overflow-hidden border-2 border-[#e1f529] shadow-2xl"
+        >
+          <video controls className="w-full h-full object-cover">
+            <source src="/video/modelo3d.mp4" type="video/mp4" />
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+      </div>
 
       {/* Modal y AR.js igual que antes */}
       {showModal && !showARScene && (
@@ -206,10 +214,17 @@ const SchedulePage = () => {
             }}
           >
             <a-assets>
-              <a-asset-item id="anaiModel" src="/models/anai.glb"></a-asset-item>
+              <a-asset-item
+                id="anaiModel"
+                src="/models/anai.glb"
+              ></a-asset-item>
             </a-assets>
 
-            <a-marker preset="hiro" raycaster="objects: .clickable" emitevents="true">
+            <a-marker
+              preset="hiro"
+              raycaster="objects: .clickable"
+              emitevents="true"
+            >
               <a-entity
                 id="anaiEntity"
                 gltf-model="#anaiModel"

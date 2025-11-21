@@ -1,53 +1,46 @@
-const infoCriptoEvent = {
-  titulo: "Criptoconferencia",
-  descripcion: "",
-};
-
 const InfoCriptoEvent = () => {
   return (
-    <section className="relative bg-gradient-to-br from-[#111122] to-[#111122] text-white py-1 px-2 sm:px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
-          
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-            {infoCriptoEvent.titulo}
-          </h2>
-          
-          <div className="w-16 h-0.5 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full mx-auto mb-4"></div>
+    <section className="py-4 px-3 sm:px-6 bg-[#111122] text-white relative overflow-visible">
+      <div className="max-w-6xl mx-auto relative overflow-visible">
+        {/* decorative dots centered above the text block (absolute, no layout space) */}
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 -top-3 transform -translate-x-1/2 z-20 flex items-center gap-2 pointer-events-none"
+        >
+          <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
+          <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
         </div>
+        {/* Header (decorative dots removed) */}
 
+        {/* Contenido: resalte sin fondo; ancho limitado y espaciado superior/inferior balanceado */}
+        <div className="relative mt-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+            <div>
+              <p className="text-white text-sm leading-relaxed">
+                <span className="font-semibold">Criptoconferencia</span> es un
+                evento anual con{" "}
+                <span className="font-semibold">5 años de trayectoria</span>.
+                Aprenderás con destacados expositores internacionales y locales
+                en charlas y, este año, habrá una sala de talleres prácticos
+                sobre criptomonedas, blockchain, billeteras, exchanges, trading,
+                P2P y charlas de mucho valor para público en general y para
+                empresarios que estén buscando soluciones a la crisis económica
+                y a las restricciones.
+              </p>
+            </div>
 
-
-{/* Contenido */}
-<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  {/* Columna izquierda */}
-  <div className="space-y-4">
-    <p className="text-[#CCCCFF] text-sm leading-relaxed">
-
-            <span className="font-semibold text-white">Criptoconferencia</span>  es un evento anual con
-            <span className="font-semibold text-white"> 5 años de trayectoria</span>. Aprenderás con destacados expositores internacionales y locales en charlas y este año habrá sala de talleres prácticos sobre criptomonedas, blockchain, billeteras, exchanges, trading, P2P y charlas de mucho valor para publico en general y empresarios que estén buscando soluciones a la crisis económica y restricciones.
-  
-    </p>
-
-  </div>
-
-  {/* Columna derecha */}
-  <div className="space-y-4">
-    <p className="text-[#CCCCFF] text-sm leading-relaxed"> 
-También habrá espacio para <span className="font-semibold text-white">empresarios </span> 
-que quieran hacer negocios, contactos y networking, con empresas que traen soluciones B2B y proveedores de liquidez en USDT.
-
-No charlas y paneles aburridos, será una experiencia, no te la pierdas!
-    </p>
-  </div>
-</div>
-
-
+            <div>
+              <p className="text-white text-sm leading-relaxed">
+                También habrá espacio para{" "}
+                <span className="font-semibold">empresarios</span> que quieran
+                hacer negocios, contactos y networking, con empresas que traen
+                soluciones B2B y proveedores de liquidez en USDT. No habrá
+                charlas y paneles aburridos: será una experiencia, ¡no te la
+                pierdas!
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
