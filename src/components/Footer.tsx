@@ -10,7 +10,7 @@ import InfoSpaceApps from "./InfoSpaceApps";
 import OrganizersSection from "./OrganizersSection";
 import WhyParticipateSpaceApps from "./WhyParticipateSpaceApps";
 import SectionSponsor from "./SectionSponsor";
-
+import SponsorsSection from "./SponsorsSection";
 
 const Footer = () => {
   return (
@@ -18,16 +18,19 @@ const Footer = () => {
       <InfoSpaceApps />
       {/* <WhoCanParticipate /> */}
       {/* <BenefitsForParticipants /> */}
-
+      
       <WhyParticipateSpaceApps />
+            <SponsorsSection />
       <PartnersSection />
-      <AlliesSection />
+
       {/* <EventStats /> */}
       <EventSchedule />
 
 <SectionSponsor />
 
       <OrganizersSection />
+      <AlliesSection />
+            
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:text-left">
           {/* Logo */}
@@ -101,18 +104,28 @@ const Footer = () => {
         <hr className="my-6 border-[#0769E2]/30" />
 
         <div className="flex flex-col items-center justify-center text-center sm:flex-row sm:justify-between">
-          <span className="text-sm text-[#CCCCFF] text-center block leading-relaxed">
-            © 2025 Criptoconferencia. Todos los derechos reservados.
-            Desarrollado por{" "}
-            <a
-              href="https://www.linkedin.com/in/lpericena/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#0776FE] hover:text-[#0769E2] font-medium transition-colors"
-            >
-              Luishiño
-            </a>
-          </span>
+<span className="text-sm text-[#CCCCFF] text-center block leading-relaxed">
+  © 2025 Criptoconferencia. Todos los derechos reservados.  
+  Desarrollado por{" "}
+  <a
+    href="https://www.linkedin.com/in/lpericena/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-[#0776FE] hover:text-[#0769E2] font-medium transition-colors"
+  >
+    Luishiño
+  </a>
+  {" "}y{" "}
+  <a
+    href="https://www.linkedin.com/in/nadia-carvajal-1763a2270/" 
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-[#0776FE] hover:text-[#0769E2] font-medium transition-colors"
+  >
+    Nadia
+  </a>
+</span>
+
 
           {/* Redes sociales */}
           <div className="flex space-x-5 mt-4 sm:mt-0">
@@ -142,6 +155,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+            
       <ScrollToTopButton />
     </footer>
   );

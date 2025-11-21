@@ -12,18 +12,14 @@ const validateSpeaker = (data: any): Speaker => {
 
 const SpeakersPage = () => {
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
-  const [activeFilter, setActiveFilter] = useState<string>("Todos");
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
-
-  const filters = ["Todos", "Conferencia", "Panel", "Inauguración", "Networking", "Clausura"];
   
   // Validar y convertir los speakers
   const validatedSpeakers: Speaker[] = speakersData.speakers.map(validateSpeaker);
   
-  const filteredSpeakers = activeFilter === "Todos" 
-    ? validatedSpeakers 
-    : validatedSpeakers.filter(s => s.tipoEvento === activeFilter);
+  // Mostrar todos los speakers (filtro removido)
+  const filteredSpeakers = validatedSpeakers;
 
   // Navegación del carrusel
   const nextSlide = () => {
@@ -72,75 +68,84 @@ const SpeakersPage = () => {
           onClick();
         }
       }}
-      className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/40 hover:bg-white/10 transition-all duration-300 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+      className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/40 hover:bg-white/10 transition-all duration-300 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 h-full flex flex-col"
     >
       {/* Imagen del Speaker */}
-      <div className="relative mb-4">
-        <div className="w-full h-40 rounded-lg overflow-hidden bg-gradient-to-br from-[#1753e2] to-[#6769ac]">
+      <div className="relative mb-4 flex-shrink-0">
+        <div className="w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#0a0a1a] to-[#1a1a3a] relative border border-[#373C84]">
           <img
             src={speaker.imagen}
             alt={speaker.nombre}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 filter brightness-100 contrast-105"
+            loading="lazy"
+            onError={(e) => {
+              // Fallback si la imagen no carga
+              const target = e.target as HTMLImageElement;
+              target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a0a1a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='%236769ac'%3E" + speaker.nombre.split(' ')[0] + "%3C/text%3E%3C/svg%3E";
+            }}
           />
         </div>
         
         {/* Badges */}
-        <div className="absolute top-2 left-2 bg-[#1753e2] text-white px-2 py-1 rounded-full text-xs font-semibold">
+        <div className="absolute top-3 left-3 bg-[#1753e2] text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg">
           {speaker.horario}
         </div>
-        <div className="absolute top-2 right-2 bg-[#141427] text-[#CCCCFF] px-2 py-1 rounded-full text-xs border border-[#373C84]">
+        <div className="absolute top-3 right-3 bg-[#141427]/90 backdrop-blur-sm text-[#CCCCFF] px-3 py-1.5 rounded-full text-xs border border-[#373C84] shadow-lg">
           {speaker.tipoEvento}
         </div>
       </div>
 
       {/* Información */}
-      <div className="space-y-2">
-        <h3 className="text-white font-semibold text-sm leading-tight group-hover:text-[#1753e2] transition-colors duration-300">
+      <div className="space-y-3 flex-1 flex flex-col">
+        <h3 className="text-white font-bold text-lg leading-tight group-hover:text-[#1753e2] transition-colors duration-300">
           {speaker.nombre}
         </h3>
         
-        <div className="space-y-1">
-          <p className="text-[#CCCCFF] text-xs">{speaker.rol}</p>
+        <div className="space-y-2">
+          <p className="text-[#CCCCFF] text-sm font-medium">{speaker.rol}</p>
           {speaker.empresa && (
-            <p className="text-[#6769ac] text-xs">{speaker.empresa}</p>
+            <p className="text-[#6769ac] text-sm">{speaker.empresa}</p>
           )}
         </div>
 
-        <p className="text-[#CCCCFF] text-xs leading-relaxed line-clamp-2">
+        <p className="text-[#CCCCFF] text-sm leading-relaxed line-clamp-3 flex-1">
           {speaker.descripcion}
         </p>
 
         {/* Redes Sociales */}
         {speaker.redes && (
-          <div className="flex gap-2 pt-2">
+          <div className="flex gap-3 pt-3 border-t border-white/10">
             {speaker.redes.twitter && (
               <a 
                 href={speaker.redes.twitter}
                 onClick={e => e.stopPropagation()}
-                className="text-[#6769ac] hover:text-[#1753e2] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 rounded"
+                className="text-[#6769ac] hover:text-[#1DA1F2] transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#1DA1F2] focus:ring-opacity-50 rounded-full p-2 bg-white/5 hover:bg-[#1DA1F2]/10"
                 tabIndex={0}
+                aria-label={`Twitter de ${speaker.nombre}`}
               >
-                <i className="bx bxl-twitter text-sm"></i>
+                <i className="bx bxl-twitter text-base"></i>
               </a>
             )}
             {speaker.redes.linkedin && (
               <a 
                 href={speaker.redes.linkedin}
                 onClick={e => e.stopPropagation()}
-                className="text-[#6769ac] hover:text-[#1753e2] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 rounded"
+                className="text-[#6769ac] hover:text-[#0077B5] transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#0077B5] focus:ring-opacity-50 rounded-full p-2 bg-white/5 hover:bg-[#0077B5]/10"
                 tabIndex={0}
+                aria-label={`LinkedIn de ${speaker.nombre}`}
               >
-                <i className="bx bxl-linkedin text-sm"></i>
+                <i className="bx bxl-linkedin text-base"></i>
               </a>
             )}
             {speaker.redes.web && (
               <a 
                 href={speaker.redes.web}
                 onClick={e => e.stopPropagation()}
-                className="text-[#6769ac] hover:text-[#1753e2] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 rounded"
+                className="text-[#6769ac] hover:text-[#1753e2] transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 rounded-full p-2 bg-white/5 hover:bg-[#1753e2]/10"
                 tabIndex={0}
+                aria-label={`Sitio web de ${speaker.nombre}`}
               >
-                <i className="bx bx-globe text-sm"></i>
+                <i className="bx bx-globe text-base"></i>
               </a>
             )}
           </div>
@@ -150,56 +155,21 @@ const SpeakersPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#141427] to-[#191932] text-white py-8 px-4 sm:px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a1a] to-[#11112b] text-white py-8 px-4 sm:px-6 relative overflow-hidden">
       <CryptoSVG />
       
       {/* Header */}
       <div className="max-w-6xl mx-auto text-center mb-8 relative z-10">
-        <div className="inline-flex items-center gap-2 mb-3">
-          <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-          <span className="text-[#1753e2] text-sm font-semibold">SPEAKERS & AGENDA</span>
-          <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-        </div>
-        
         <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-          Nuestros Expositores
+          Creadores de Contenido
         </h1>
         
         <div className="w-16 h-0.5 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full mx-auto mb-4"></div>
-        
-        <p className="text-[#CCCCFF] max-w-2xl mx-auto leading-relaxed text-sm">
-          Conoce a nuestros destacados speakers y la agenda completa del evento. 
-          Una jornada llena de conocimiento sobre blockchain, cripto y el futuro financiero.
-        </p>
-      </div>
-
-      {/* Filtros */}
-      <div className="max-w-6xl mx-auto mb-8 relative z-10">
-        <div className="flex flex-wrap gap-2 justify-center">
-          {filters.map(f => (
-            <button
-              key={f}
-              onClick={() => setActiveFilter(f)}
-              className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 text-sm flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
-                activeFilter === f
-                  ? "bg-[#1753e2] text-white shadow-lg"
-                  : "bg-[#141427] text-[#CCCCFF] border border-[#373C84] hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              {f === "Conferencia" && <i className="bx bx-microphone text-xs"></i>}
-              {f === "Panel" && <i className="bx bx-group text-xs"></i>}
-              {f === "Inauguración" && <i className="bx bx-party text-xs"></i>}
-              {f === "Networking" && <i className="bx bx-network-chart text-xs"></i>}
-              {f === "Clausura" && <i className="bx bx-flag text-xs"></i>}
-              {f}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Grid de Speakers - Desktop */}
       <div className="max-w-6xl mx-auto relative z-10 hidden md:block">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredSpeakers.map(speaker => (
             <SpeakerCard 
               key={speaker.id} 
@@ -216,14 +186,14 @@ const SpeakersPage = () => {
           {/* Contenedor del carrusel */}
           <div 
             ref={carouselRef}
-            className="overflow-hidden"
+            className="overflow-hidden rounded-2xl"
           >
             <div 
-              className="flex transition-transform duration-300 ease-in-out"
+              className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
               {filteredSpeakers.map(speaker => (
-                <div key={speaker.id} className="w-full flex-shrink-0 px-2">
+                <div key={speaker.id} className="w-full flex-shrink-0 px-3">
                   <SpeakerCard 
                     speaker={speaker} 
                     onClick={() => setSelectedSpeaker(speaker)} 
@@ -239,33 +209,33 @@ const SpeakersPage = () => {
               {/* Botón anterior */}
               <button
                 onClick={prevSlide}
-                className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-[#141427]/80 hover:bg-[#1753e2] text-white w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-[#141427]/90 backdrop-blur-sm hover:bg-[#1753e2] text-white w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
                 aria-label="Speaker anterior"
               >
-                <i className="bx bx-chevron-left text-xl"></i>
+                <i className="bx bx-chevron-left text-2xl"></i>
               </button>
 
               {/* Botón siguiente */}
               <button
                 onClick={nextSlide}
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-[#141427]/80 hover:bg-[#1753e2] text-white w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-[#141427]/90 backdrop-blur-sm hover:bg-[#1753e2] text-white w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
                 aria-label="Siguiente speaker"
               >
-                <i className="bx bx-chevron-right text-xl"></i>
+                <i className="bx bx-chevron-right text-2xl"></i>
               </button>
             </>
           )}
 
           {/* Indicadores de slide */}
           {filteredSpeakers.length > 1 && (
-            <div className="flex justify-center mt-4 space-x-2">
+            <div className="flex justify-center mt-6 space-x-3">
               {filteredSpeakers.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
+                  className={`w-3 h-3 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
                     index === currentSlide 
-                      ? 'bg-[#1753e2] w-4' 
+                      ? 'bg-[#1753e2] w-8 shadow-lg shadow-[#1753e2]/50' 
                       : 'bg-[#373C84] hover:bg-[#6769ac]'
                   }`}
                   aria-label={`Ir al slide ${index + 1}`}
@@ -278,33 +248,35 @@ const SpeakersPage = () => {
 
       {/* Modal de Detalle */}
       {selectedSpeaker && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
           <div 
-            className="bg-gradient-to-br from-[#141427] to-[#191932] rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative border border-[#373C84]"
+            className="bg-gradient-to-br from-[#0a0a1a] to-[#11112b] rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative border border-[#373C84] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button 
               onClick={() => setSelectedSpeaker(null)} 
-              className="absolute top-4 right-4 text-[#CCCCFF] hover:text-white bg-white/5 hover:bg-white/10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+              className="absolute top-4 right-4 text-[#CCCCFF] hover:text-white bg-white/10 hover:bg-[#1753e2] w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 z-10"
               aria-label="Cerrar modal"
             >
-              <i className="bx bx-x text-lg"></i>
+              <i className="bx bx-x text-xl"></i>
             </button>
             
             <div className="flex flex-col md:flex-row gap-6">
               {/* Imagen */}
-              <div className="md:w-1/3">
+              <div className="md:w-2/5">
                 <div className="relative">
-                  <img 
-                    src={selectedSpeaker.imagen} 
-                    alt={selectedSpeaker.nombre} 
-                    className="w-full h-48 md:h-64 object-cover rounded-xl border border-[#373C84]" 
-                  />
-                  <div className="absolute bottom-2 left-2 right-2 flex justify-between">
-                    <span className="bg-[#1753e2] text-white px-2 py-1 rounded-full text-xs font-semibold">
+                  <div className="w-full h-64 md:h-80 rounded-xl overflow-hidden bg-gradient-to-br from-[#0a0a1a] to-[#1a1a3a] border-2 border-[#373C84] shadow-lg">
+                    <img 
+                      src={selectedSpeaker.imagen} 
+                      alt={selectedSpeaker.nombre} 
+                      className="w-full h-full object-cover filter brightness-100 contrast-105" 
+                    />
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 flex justify-between">
+                    <span className="bg-[#1753e2] text-white px-3 py-2 rounded-full text-sm font-semibold shadow-lg">
                       {selectedSpeaker.horario}
                     </span>
-                    <span className="bg-[#141427] text-[#CCCCFF] px-2 py-1 rounded-full text-xs border border-[#373C84]">
+                    <span className="bg-[#141427]/90 backdrop-blur-sm text-[#CCCCFF] px-3 py-2 rounded-full text-sm border border-[#373C84] shadow-lg">
                       {selectedSpeaker.tipoEvento}
                     </span>
                   </div>
@@ -312,60 +284,60 @@ const SpeakersPage = () => {
               </div>
               
               {/* Información */}
-              <div className="md:w-2/3">
-                <h2 className="text-xl font-bold text-white mb-2">
+              <div className="md:w-3/5">
+                <h2 className="text-2xl font-bold text-white mb-4">
                   {selectedSpeaker.nombre}
                 </h2>
                 
-                <div className="space-y-2 mb-4">
-                  <p className="text-[#1753e2] font-semibold text-sm">
+                <div className="space-y-3 mb-6">
+                  <p className="text-[#1753e2] font-bold text-lg">
                     {selectedSpeaker.rol}
                   </p>
                   {selectedSpeaker.empresa && (
-                    <p className="text-[#6769ac] text-sm">
+                    <p className="text-[#6769ac] text-base font-medium">
                       {selectedSpeaker.empresa}
                     </p>
                   )}
                 </div>
 
-                <p className="text-[#CCCCFF] text-sm leading-relaxed mb-6">
+                <p className="text-[#CCCCFF] text-base leading-relaxed mb-8">
                   {selectedSpeaker.descripcion}
                 </p>
                 
                 {/* Redes Sociales */}
                 {selectedSpeaker.redes && (
-                  <div className="flex gap-3 flex-wrap">
+                  <div className="flex gap-4 flex-wrap">
                     {selectedSpeaker.redes.twitter && (
                       <a 
                         href={selectedSpeaker.redes.twitter}
-                        className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-300 border border-[#373C84] text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+                        className="flex items-center gap-3 bg-white/5 hover:bg-[#1DA1F2]/20 px-4 py-3 rounded-xl transition-all duration-300 border border-[#373C84] hover:border-[#1DA1F2] text-base focus:outline-none focus:ring-2 focus:ring-[#1DA1F2] focus:ring-opacity-50 group"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <i className="bx bxl-twitter text-[#1753e2]"></i>
-                        <span className="text-[#CCCCFF]">Twitter</span>
+                        <i className="bx bxl-twitter text-[#1DA1F2] text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                        <span className="text-[#CCCCFF] group-hover:text-white">Twitter</span>
                       </a>
                     )}
                     {selectedSpeaker.redes.linkedin && (
                       <a 
                         href={selectedSpeaker.redes.linkedin}
-                        className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-300 border border-[#373C84] text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+                        className="flex items-center gap-3 bg-white/5 hover:bg-[#0077B5]/20 px-4 py-3 rounded-xl transition-all duration-300 border border-[#373C84] hover:border-[#0077B5] text-base focus:outline-none focus:ring-2 focus:ring-[#0077B5] focus:ring-opacity-50 group"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <i className="bx bxl-linkedin text-[#1753e2]"></i>
-                        <span className="text-[#CCCCFF]">LinkedIn</span>
+                        <i className="bx bxl-linkedin text-[#0077B5] text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                        <span className="text-[#CCCCFF] group-hover:text-white">LinkedIn</span>
                       </a>
                     )}
                     {selectedSpeaker.redes.web && (
                       <a 
                         href={selectedSpeaker.redes.web}
-                        className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-300 border border-[#373C84] text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50"
+                        className="flex items-center gap-3 bg-white/5 hover:bg-[#1753e2]/20 px-4 py-3 rounded-xl transition-all duration-300 border border-[#373C84] hover:border-[#1753e2] text-base focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 group"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <i className="bx bx-globe text-[#1753e2]"></i>
-                        <span className="text-[#CCCCFF]">Web</span>
+                        <i className="bx bx-globe text-[#1753e2] text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                        <span className="text-[#CCCCFF] group-hover:text-white">Web</span>
                       </a>
                     )}
                   </div>

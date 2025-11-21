@@ -140,16 +140,9 @@ const stats = [
   { number: "+50", label: "Empresas" },
   { number: "+50", label: "Sponsors" },
 ];
+
 const StatsCarousel = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 2) % stats.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
+  // Eliminamos el estado activeIndex ya que no se usa en la versión actual
   return (
     <div className="w-full mt-4">
       {/* Desktop Grid */}
@@ -162,35 +155,17 @@ const StatsCarousel = () => {
         ))}
       </div>
 
-      {/* Mobile Carousel 2 en 2 */}
-      {/* <div className="sm:hidden relative w-full overflow-hidden max-w-xs mx-auto">
-        <div
-          className="flex transition-transform duration-700 ease-in-out"
-          style={{
-            transform: `translateX(-${(activeIndex / 4) * 100}%)`,
-          }}
-        >
+      {/* Mobile Grid - Versión simplificada sin carousel */}
+      <div className="sm:hidden w-full max-w-xs mx-auto">
+        <div className="grid grid-cols-4 gap-4">
           {stats.map((stat, i) => (
-            <div key={i} className="flex-shrink-0 w-1/2 flex flex-col items-center p-2">
+            <div key={i} className="flex flex-col items-center p-2">
               <div className="text-lg font-bold text-[#f4f4f4]">{stat.number}</div>
               <div className="text-xs text-white/70">{stat.label}</div>
             </div>
           ))}
         </div>
-      </div> */}
-
-
-          <div className="w-full max-w-xs mx-auto">
-      <div className="grid grid-cols-4 gap-4">
-        {stats.map((stat, i) => (
-          <div key={i} className="flex flex-col items-center p-2">
-            <div className="text-lg font-bold text-[#f4f4f4]">{stat.number}</div>
-            <div className="text-xs text-white/70">{stat.label}</div>
-          </div>
-        ))}
       </div>
-    </div>
-    
     </div>
   );
 };

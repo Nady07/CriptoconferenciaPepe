@@ -1,5 +1,5 @@
 const infoCriptoEvent = {
-  titulo: "6ta Edición de Criptoconferencia",
+  titulo: "Criptoconferencia",
   descripcion: "",
 };
 
@@ -41,6 +41,8 @@ const InfoCriptoEvent = () => {
     <p className="text-[#CCCCFF] text-sm leading-relaxed"> 
 También habrá espacio para <span className="font-semibold text-white">empresarios </span> 
 que quieran hacer negocios, contactos y networking, con empresas que traen soluciones B2B y proveedores de liquidez en USDT.
+
+No charlas y paneles aburridos, será una experiencia, no te la pierdas!
     </p>
   </div>
 </div>

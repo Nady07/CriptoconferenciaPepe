@@ -17,7 +17,7 @@ const EventSchedule = () => {
     );
   }
 
-  const { activities, date } = currentSchedule;
+  const { activities } = currentSchedule; // Se removió 'date' ya que no se usa
 
   // Dividir actividades en mañana y tarde
   const morningActivities = activities.filter(activity => {
@@ -66,7 +66,7 @@ const EventSchedule = () => {
     </div>
   );
 
-  // Componente para renderizar una actividad - CORREGIDO
+  // Componente para renderizar una actividad
   const ActivityItem = ({ activity }: { activity: Activity }) => (
     <div 
       className="bg-white/5 rounded-xl p-4 border border-white/10 hover:border-[#1753e2]/30 transition-all duration-200 hover:transform hover:scale-[1.01] backdrop-blur-sm"
@@ -152,7 +152,7 @@ const EventSchedule = () => {
           <div className="flex items-center justify-center gap-4 text-sm text-[#6769ac]">
             <div className="flex items-center gap-1">
               <i className="bx bx-calendar text-xs"></i>
-              <span>{date}</span>
+              <span> 6 de diciembre 2025 </span>
             </div>
             <div className="w-1 h-1 bg-[#ecf0fa] rounded-full"></div>
             <div className="flex items-center gap-1">
@@ -206,26 +206,26 @@ const EventSchedule = () => {
         </div>
 
         {/* Footer */}
-<div className="text-center mt-8 pt-6 border-t border-white/10">
-  <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base">
-    <div className="flex items-center gap-2">
-      <div className="w-2 h-2 bg-[#1753e2] rounded-full flex-shrink-0"></div>
-      <span className=" text-white">Oportunidades laborales</span>
-    </div>
-    <div className="flex items-center gap-2">
-      <div className="w-2 h-2 bg-[#444484] rounded-full flex-shrink-0"></div>
-      <span className=" text-white">Networking</span>
-    </div>
-    <div className="flex items-center gap-2">
-      <div className="w-2 h-2 bg-[#150d77] rounded-full flex-shrink-0"></div>
-      <span className=" text-white">Inauguración</span>
-    </div>
-    <div className="flex items-center gap-2">
-      <div className="w-2 h-2 bg-[#373C84] rounded-full flex-shrink-0"></div>
-      <span className=" text-white">Fiesta de cierre</span>
-    </div>
-  </div>
-</div>
+        <div className="text-center mt-8 pt-6 border-t border-white/10">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#1753e2] rounded-full flex-shrink-0"></div>
+              <span className="text-white">Oportunidades laborales</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#444484] rounded-full flex-shrink-0"></div>
+              <span className="text-white">Networking</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#150d77] rounded-full flex-shrink-0"></div>
+              <span className="text-white">Inauguración</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#373C84] rounded-full flex-shrink-0"></div>
+              <span className="text-white">Fiesta de cierre</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { useState } from "react";
 const menuItems = [
   { label: "Inicio", path: "/", icon: "bx bx-home" },
   { label: "Cronograma", path: "#cronograma", icon: "bx bx-time" },
-  { label: "Expositores", path: "/speakers", icon: "bx bx-user-check" },
+  { label: "Creadores", path: "/creators", icon: "bx bx-user-check" },
   { label: "Organizadores", path: "#organizadores", icon: "bx bx-group" },
   {
     label: "Eventos",
