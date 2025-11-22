@@ -26,9 +26,9 @@ const InfoCriptoEvent = () => {
                 También habrá espacio para{" "}
                 <span className="font-semibold">empresarios</span> que quieran
                 hacer negocios, contactos y networking, con empresas que traen
-                soluciones B2B y proveedores de liquidez en USDT. No habrá
-                charlas y paneles aburridos: será una experiencia, ¡no te la
-                pierdas!
+                soluciones B2B y proveedores de liquidez en USDT. 
+                 <span className="font-semibold"> No habrá charlas y paneles aburridos: será una experiencia, ¡no te la pierdas!</span>
+
               </p>
             </div>
           </div>
