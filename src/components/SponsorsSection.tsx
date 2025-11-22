@@ -34,57 +34,58 @@ const SponsorsSection = () => {
 
   // Componente para Main Sponsor
   const MainSponsorCard = ({ sponsor }: { sponsor: Sponsor }) => (
-    <div className="w-full bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 border border-yellow-500/30 rounded-xl py-3 lg:py-4 px-4 lg:px-6 hover:border-yellow-400 transition-all duration-300 shadow-md">
-      <div className="text-center mb-2">
-        <span className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-600 text-white text-[10px] font-bold px-2 py-1 rounded-full">
-          {sponsor.badge}
-        </span>
-      </div>
-
-<div className="flex flex-col items-center gap-4 sm:gap-6 lg:gap-8 w-full">
-  {/* Logo */}
-  <div className="flex justify-center">
-    <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 bg-white/10 rounded-xl p-3 border border-white/20 hover:border-yellow-400/50 transition-all duration-300">
-      <img
-        src={sponsor.logo}
-        alt={sponsor.name}
-        className="w-full h-full object-contain"
-      />
-    </div>
+<div className="w-full bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 border border-yellow-500/30 rounded-xl p-3 hover:border-yellow-400 transition-all duration-300 shadow-md">
+  {/* Badge */}
+  <div className="text-center mb-2">
+    <span className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-600 text-white text-[10px] font-bold px-2 py-1 rounded-full">
+      {sponsor.badge}
+    </span>
   </div>
-
+  
   {/* Contenido */}
-  <div className="text-center space-y-3 w-full">
-    {/* Nombre */}
-    <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">
-      {sponsor.name}
-    </h3>
-
-    {/* Slogan */}
-    {sponsor.slogan && (
-      <p className="text-yellow-300 text-sm sm:text-base lg:text-lg font-medium">
-        "{sponsor.slogan}"
-      </p>
-    )}
-
-    {/* Features */}
-    {sponsor.features && sponsor.features.length > 0 && (
-      <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
-        {sponsor.features.map((feature, idx) => (
-          <span
-            key={idx}
-            className="inline-flex items-center gap-1 bg-yellow-500/20 text-yellow-200 text-xs sm:text-sm px-2 py-1 rounded-full"
-          >
-            <i className="bx bx-check-circle text-xs"></i>
-            {feature}
-          </span>
-        ))}
+  <div className="flex flex-col items-center gap-2 w-full">
+    {/* Logo */}
+    <div className="flex justify-center">
+      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/10 rounded-lg p-1.5 border border-white/20">
+        <img
+          src={sponsor.logo}
+          alt={sponsor.name}
+          className="w-full h-full object-contain"
+        />
       </div>
-    )}
+    </div>
+
+    {/* Contenido */}
+    <div className="text-center space-y-1.5 w-full">
+      {/* Nombre */}
+      <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1">
+        {sponsor.name}
+      </h3>
+
+      {/* Slogan */}
+      {sponsor.slogan && (
+        <p className="text-yellow-300 text-xs font-medium line-clamp-1">
+          {sponsor.slogan}
+        </p>
+      )}
+
+      {/* Features */}
+      {sponsor.features && sponsor.features.length > 0 && (
+        <div className="flex flex-wrap justify-center gap-1">
+          {sponsor.features.slice(0, 2).map((feature, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center gap-1 bg-yellow-500/20 text-yellow-200 text-[10px] px-1.5 py-0.5 rounded-full line-clamp-1"
+            >
+              <i className="bx bx-check-circle text-[10px]"></i>
+              {feature}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
   </div>
 </div>
-      
-    </div>
   );
 
   // Componente para Gold Sponsor
@@ -206,13 +207,10 @@ const SponsorsSection = () => {
     <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] pt-8 lg:pt-12 pb-4 lg:pb-6 px-4 lg:px-8 text-white overflow-visible relative">
       <div className="max-w-7xl mx-auto">
         {/* Título */}
-        <div className="text-center mb-8 lg:mb-12">
+        <div className="text-center mb-1 lg:mb-12">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF] drop-shadow-lg mb-2">
             Nuestros Sponsors
           </h2>
-          <p className="text-[#6769ac] text-sm max-w-2xl mx-auto">
-            Empresas e instituciones que hacen posible este evento
-          </p>
         </div>
 
         {/* Main Sponsors */}
