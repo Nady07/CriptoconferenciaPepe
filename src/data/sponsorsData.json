@@ -2,7 +2,7 @@
   "sponsors": {
     "main": [
       {
-        "name": "Meru",
+        "name": "",
         "logo": "../sponsors/gold/meru.png",
         "slogan": "",
         "description": "",
@@ -11,7 +11,7 @@
         "type": "main"
       },
       {
-        "name": "Base",
+        "name": "",
         "logo": "../sponsors/gold/base.png",
         "slogan": "",
         "description": "",
@@ -20,7 +20,7 @@
         "type": "main"
       },
             {
-              "name": "Finance",
+              "name": "",
               "logo": "../sponsors/gold/Finance.png",
               "slogan": "",
               "description": "",
