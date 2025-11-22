@@ -295,7 +295,7 @@ const Banner = () => {
       {/* Contenido */}
       <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
         {/* Izquierda */}
-        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
+        <div className="lg:w-2/3 text-center lg:text-left p-1 lg:p-1">
           {/* Logo centrado y responsive */}
           <div className="w-full flex justify-center mb-4 -mt-4 sm:-mt-6 md:-mt-8 lg:mt-0">
             <img
