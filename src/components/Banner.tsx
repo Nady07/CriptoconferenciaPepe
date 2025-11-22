@@ -269,7 +269,7 @@ const Banner = () => {
   }, []);
 
   return ( //aqui se cambia el tamaño de la pantalla del celular
-    <section className="relative flex items-center justify-center min-h-[82vh] px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
+    <section className="relative flex items-center justify-center min-h-[82vh] px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 lg:pt-12 lg:pb-10 overflow-hidden bg-[#111122]">
       {/* Video de fondo */}
       <video
         ref={videoRef}
@@ -292,22 +292,22 @@ const Banner = () => {
       <EthereumSVG />
       {/* <BlockchainSVG /> */}
 
-      {/* Contenido */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
+      {/* Contenido */} {/* Contenido modificacion en gap para quitar espacios */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 mt-10 md:mt-12 lg:mt-14">
         {/* Izquierda */}
         <div className="lg:w-2/3 text-center lg:text-left p-1 lg:p-1">
           {/* Logo centrado y responsive */}
-          <div className="w-full flex justify-center mb-4 -mt-4 sm:-mt-6 md:-mt-8 lg:mt-0">
+          <div className="w-full flex justify-center mb-4 -mt-2 sm:-mt-6 md:-mt-8 lg:mt-0">
             <img
               src="/logo/logo.png"
               alt="Logo Criptoconferencia"
-              className="w-36 sm:w-44 md:w-52 lg:w-64 xl:w-72 object-contain mx-auto"
+              className="w-48 sm:w-44 md:w-52 lg:w-64 xl:w-72 object-contain mx-auto"
               loading="eager"
             />
           </div>
 
           {/* Título principal (6ta Edición + Criptoconferencia) */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#f9f9ff] leading-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#f9f9ff] leading-tight mb-4 mt-12 lg:mt-4">
             6ta Edición
             <br />
           </h1>
