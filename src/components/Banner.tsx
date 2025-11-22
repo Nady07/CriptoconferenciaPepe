@@ -1,40 +1,40 @@
 import { useState, useEffect, useRef } from "react";
 
 // ======= SVG Animados =======
-const BitcoinSVG = () => (
-  <svg
-    className="absolute bottom-10 left-8 w-20 opacity-70 animate-float pointer-events-none select-none z-10"
-    viewBox="0 0 80 80"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="bitcoinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f7931a" />
-        <stop offset="100%" stopColor="#ffb45c" />
-      </linearGradient>
-      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="3" result="blur" />
-        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-      </filter>
-    </defs>
-    <circle
-      cx="40"
-      cy="40"
-      r="35"
-      stroke="url(#bitcoinGradient)"
-      strokeWidth="1.5"
-      fill="none"
-      filter="url(#glow)"
-    />
-    <path
-      d="M50 32c0-8-7-11-15-11V15h-5v6h-4v-6h-5v6h-6v5h6v16h-6v5h6v8h5v-8h4v8h5v-8c9 0 16-4 16-13zm-15 11V26c5 0 8 2 8 6s-3 6-8 6zm0 11v-8c6 0 9 2 9 6s-3 6-9 6z"
-      fill="url(#bitcoinGradient)"
-      opacity="0.9"
-    />
-  </svg>
-);
+// const BitcoinSVG = () => (
+//   <svg
+//     className="absolute bottom-10 left-8 w-20 opacity-70 animate-float pointer-events-none select-none z-10"
+//     viewBox="0 0 80 80"
+//     fill="none"
+//     xmlns="http://www.w3.org/2000/svg"
+//     aria-hidden="true"
+//   >
+//     <defs>
+//       <linearGradient id="bitcoinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+//         <stop offset="0%" stopColor="#f7931a" />
+//         <stop offset="100%" stopColor="#ffb45c" />
+//       </linearGradient>
+//       <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+//         <feGaussianBlur stdDeviation="3" result="blur" />
+//         <feComposite in="SourceGraphic" in2="blur" operator="over" />
+//       </filter>
+//     </defs>
+//     <circle
+//       cx="40"
+//       cy="40"
+//       r="35"
+//       stroke="url(#bitcoinGradient)"
+//       strokeWidth="1.5"
+//       fill="none"
+//       filter="url(#glow)"
+//     />
+//     <path
+//       d="M50 32c0-8-7-11-15-11V15h-5v6h-4v-6h-5v6h-6v5h6v16h-6v5h6v8h5v-8h4v8h5v-8c9 0 16-4 16-13zm-15 11V26c5 0 8 2 8 6s-3 6-8 6zm0 11v-8c6 0 9 2 9 6s-3 6-9 6z"
+//       fill="url(#bitcoinGradient)"
+//       opacity="0.9"
+//     />
+//   </svg>
+// );
 
 const EthereumSVG = () => (
   <svg
@@ -74,70 +74,72 @@ const EthereumSVG = () => (
   </svg>
 );
 
-const BlockchainSVG = () => (
-  <svg
-    className="absolute top-1/3 left-1/4 w-16 opacity-60 animate-pulse-slow pointer-events-none select-none z-10"
-    viewBox="0 0 60 60"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="chainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#2a2f6b" />
-        <stop offset="100%" stopColor="#3a3f8a" />
-      </linearGradient>
-    </defs>
-    <rect
-      x="10"
-      y="10"
-      width="40"
-      height="40"
-      rx="6"
-      stroke="url(#chainGradient)"
-      strokeWidth="1.5"
-      fill="none"
-    />
-    <rect
-      x="15"
-      y="15"
-      width="10"
-      height="10"
-      rx="2"
-      fill="url(#chainGradient)"
-      opacity="0.7"
-    />
-    <rect
-      x="35"
-      y="15"
-      width="10"
-      height="10"
-      rx="2"
-      fill="url(#chainGradient)"
-      opacity="0.7"
-    />
-    <rect
-      x="15"
-      y="35"
-      width="10"
-      height="10"
-      rx="2"
-      fill="url(#chainGradient)"
-      opacity="0.7"
-    />
-    <rect
-      x="35"
-      y="35"
-      width="10"
-      height="10"
-      rx="2"
-      fill="url(#chainGradient)"
-      opacity="0.7"
-    />
-  </svg>
-);
+// const BlockchainSVG = () => (
+//   <svg
+//     className="absolute top-1/3 left-1/4 w-16 opacity-60 animate-pulse-slow pointer-events-none select-none z-10"
+//     viewBox="0 0 60 60"
+//     fill="none"
+//     xmlns="http://www.w3.org/2000/svg"
+//     aria-hidden="true"
+//   >
+//     <defs>
+//       <linearGradient id="chainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+//         <stop offset="0%" stopColor="#2a2f6b" />
+//         <stop offset="100%" stopColor="#3a3f8a" />
+//       </linearGradient>
+//     </defs>
+//     <rect
+//       x="10"
+//       y="10"
+//       width="40"
+//       height="40"
+//       rx="6"
+//       stroke="url(#chainGradient)"
+//       strokeWidth="1.5"
+//       fill="none"
+//     />
+//     <rect
+//       x="15"
+//       y="15"
+//       width="10"
+//       height="10"
+//       rx="2"
+//       fill="url(#chainGradient)"
+//       opacity="0.7"
+//     />
+//     <rect
+//       x="35"
+//       y="15"
+//       width="10"
+//       height="10"
+//       rx="2"
+//       fill="url(#chainGradient)"
+//       opacity="0.7"
+//     />
+//     <rect
+//       x="15"
+//       y="35"
+//       width="10"
+//       height="10"
+//       rx="2"
+//       fill="url(#chainGradient)"
+//       opacity="0.7"
+//     />
+//     <rect
+//       x="35"
+//       y="35"
+//       width="10"
+//       height="10"
+//       rx="2"
+//       fill="url(#chainGradient)"
+//       opacity="0.7"
+//     />
+//   </svg>
+// );
 
 // ======= Estrellas parpadeantes =======
+
+
 const Stars = () => {
   const starCount = 20;
   // Generar posiciones una sola vez para evitar que cambien en cada render
@@ -286,9 +288,9 @@ const Banner = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-[#111122]/70 via-[#1a1a33]/50 to-[#222244]/60 z-0"></div>
 
       <Stars />
-      <BitcoinSVG />
+      {/* <BitcoinSVG /> */}
       <EthereumSVG />
-      <BlockchainSVG />
+      {/* <BlockchainSVG /> */}
 
       {/* Contenido */}
       <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
