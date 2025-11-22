@@ -4,9 +4,9 @@ const SponsorsSection = () => {
       {
         name: "Meru",
         logo: "../sponsors/meru.png",
-        slogan: "Tu billetera digital en Bolivia",
+        slogan: "",
         description:
-          "La app más confiable para gestionar tus criptoactivos y realizar transacciones seguras",
+          "",
         features: [],
         badge: "Main Sponsor",
       },
