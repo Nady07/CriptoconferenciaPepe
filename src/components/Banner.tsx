@@ -266,12 +266,12 @@ const Banner = () => {
     }
   }, []);
 
-  return (
-    <section className="relative flex items-center justify-center min-h-[90vh] px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
+  return ( //aqui se cambia el tamaño de la pantalla del celular
+    <section className="relative flex items-center lg:items-start justify-center min-h-[82vh] lg:min-h-screen px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
       {/* Video de fondo */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover z-0 opacity-50"
+        className="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-50"
         muted
         loop
         playsInline
@@ -291,31 +291,34 @@ const Banner = () => {
       <BlockchainSVG />
 
       {/* Contenido */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
         {/* Izquierda */}
-        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
-          {/* Logo centrado arriba del título (estilo imagen de referencia) */}
-          <div className="w-full flex justify-center mb-1 -mt-8 sm:-mt-10 lg:-mt-12">
+        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4 lg:pl-8">
+          {/* Logo centrado y responsive */}
+          <div className="w-full flex justify-center mb-4 -mt-4 sm:-mt-6 md:-mt-8 lg:-mt-6">
             <img
-              src="/logo/logo1.png"
+              src="/logo/logo.png"
               alt="Logo Criptoconferencia"
-              className="w-14 sm:w-16 lg:w-20 object-contain"
+              className="w-36 sm:w-44 md:w-52 lg:w-64 xl:w-72 object-contain mx-auto"
               loading="eager"
             />
           </div>
 
-          <p className="text-[#8b8df2] text-xs sm:text-sm font-medium uppercase tracking-[0.15em] mb-2">
+          {/* Título principal (6ta Edición + Criptoconferencia) */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#f9f9ff] leading-tight mb-2">
+            6ta Edición
+            <br />
+          </h1>
+
+          {/* Texto descriptivo pequeño debajo del título */}
+          <p className="text-[#8b8df2] text-sm sm:text-base font-medium uppercase tracking-[0.12em] mb-2">
             El Evento cripto mas importante
           </p>
-          <h2 className="text-lg sm:text-xl font-semibold text-white uppercase tracking-[0.08em] mb-2 opacity-90">
+
+          {/* Ciudad */}
+          <h2 className="text-lg sm:text-xl font-semibold text-white uppercase tracking-[0.08em] mb-3 opacity-90">
             La Paz
           </h2>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f9f9ff] leading-tight mb-3">
-            6ta Edición <br />
-            <span className="inline-flex items-center gap-2 bg-gradient-to-r from-[#212259] to-[#6b6de8] text-transparent bg-clip-text">
-              Criptoconferencia
-            </span>
-          </h1>
 
           {/* Fechas */}
           <div className="mb-4">

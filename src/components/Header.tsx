@@ -77,7 +77,7 @@ const Header = () => {
             <div className="flex items-center space-x-3 cursor-pointer group">
               <div className="relative">
                 <img
-                  src="/logo.png"
+                  src="logo/logo.png"
                   alt="Logo Criptoconferencia"
                   className="w-25 h-14 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(23,83,226,0.4)]"
                 />
