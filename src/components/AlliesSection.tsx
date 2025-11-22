@@ -4,13 +4,12 @@ const Allies = [
   { name: "bullish", logo: "../sponsors/bullish.jpeg" },
   { name: "cablock_bo", logo: "../sponsors/cablock_bo.png" },
   { name: "logiPy", logo: "../sponsors/logiPy.png" },
-  { name: "ethereum", logo: "../sponsors/ethereum.png" },
-  { name: "asobloackchain_bo", logo: "../sponsors/asobloackchain_bo.png" },
-  { name: "bitcoin_bo", logo: "../sponsors/bitcoin_bo.png" },
-  { name: "comunidadCripto_bo", logo: "../sponsors/comunidadCripto_bo.png" },
+  { name: "microsoftBo", logo: "../aliados/microsoftBo.png" },
+  { name: "cripto", logo: "../aliados/cripto.png" },
+  { name: "pyladieslp", logo: "../aliados/pyladieslp.png" },
   {
     name: "comunidadCripto_bo",
-    logo: "../sponsors/WhatsApp Image 2025-11-21 at 12.58.54.jpeg",
+    logo: "../sponsors/GoogleLaPaz.jpeg",
   },
 ];
 
