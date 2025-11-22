@@ -203,7 +203,7 @@ const SponsorsSection = () => {
     <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] pt-8 lg:pt-12 pb-4 lg:pb-6 px-4 lg:px-8 text-white overflow-visible relative">
       <div className="max-w-7xl mx-auto">
         {/* Título */}
-        <div className="text-center mb-8 lg:mb-12">
+        <div className="text-center mb-2 lg:mb-10">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF] drop-shadow-lg mb-2">
             Nuestros Sponsors
           </h2>
