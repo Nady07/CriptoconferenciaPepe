@@ -1,5 +1,5 @@
 import ScrollToTopButton from "./ScrollToTopButton";
-import PartnersSection from "./PartnersSection";
+// import PartnersSection from "./PartnersSection";
 import AlliesSection from "./AlliesSection";
 
 // import EventStats from "./EventStats";
@@ -21,7 +21,7 @@ const Footer = () => {
 
       <WhyParticipateSpaceApps />
       <SponsorsSection />
-      <PartnersSection />
+      {/* <PartnersSection /> */}
 
       {/* <EventStats /> */}
       <EventSchedule />
