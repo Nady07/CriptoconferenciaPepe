@@ -140,35 +140,45 @@ const BlockchainSVG = () => (
 // ======= Estrellas parpadeantes =======
 const Stars = () => {
   const starCount = 20;
-  const stars = Array.from({ length: starCount }, (_, i) => ({
-    id: i,
-    top: Math.random() * 100,
-    left: Math.random() * 100,
-    size: Math.random() * 1.5 + 0.5,
-    delay: Math.random() * 4,
-    duration: Math.random() * 2 + 2,
-  }));
+  // Generar posiciones una sola vez para evitar que cambien en cada render
+  const starsRef = useRef<
+    { id: number; top: number; left: number; size: number; delay: number; duration: number }[]
+  >();
+
+  if (!starsRef.current) {
+    starsRef.current = Array.from({ length: starCount }, (_, i) => ({
+      id: i,
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      size: Math.random() * 1.5 + 0.5,
+      delay: Math.random() * 4,
+      duration: Math.random() * 2 + 2,
+    }));
+  }
 
   return (
     <>
-      {stars.map(({ id, top, left, size, delay, duration }) => (
-        <div
-          key={id}
-          className="absolute bg-white rounded-full animate-starTwinkle"
-          style={{
-            top: `${top}%`,
-            left: `${left}%`,
-            width: `${size}px`,
-            height: `${size}px`,
-            animationDelay: `${delay}s`,
-            animationDuration: `${duration}s`,
-            opacity: 0.4,
-            pointerEvents: "none",
-            zIndex: 5,
-          }}
-          aria-hidden="true"
-        />
-      ))}
+      {starsRef.current.map((star: { id: number; top: number; left: number; size: number; delay: number; duration: number }) => {
+        const { id, top, left, size, delay, duration } = star;
+        return (
+          <div
+            key={id}
+            className="absolute bg-white rounded-full animate-starTwinkle"
+            style={{
+              top: `${top}%`,
+              left: `${left}%`,
+              width: `${size}px`,
+              height: `${size}px`,
+              animationDelay: `${delay}s`,
+              animationDuration: `${duration}s`,
+              opacity: 0.4,
+              pointerEvents: "none",
+              zIndex: 5,
+            }}
+            aria-hidden="true"
+          />
+        );
+      })}
     </>
   );
 };
@@ -266,7 +276,10 @@ const Banner = () => {
         loop
         playsInline
         preload="metadata"
-      >
+        aria-hidden="true"
+        role="presentation"
+        tabIndex={-1}
+        >
         <source src="/video/modelo3d.mp4" type="video/mp4" />
       </video>
 
