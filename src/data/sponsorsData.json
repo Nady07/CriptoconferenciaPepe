@@ -1,0 +1,37 @@
+{
+  "sponsors": {
+    "main": [
+      {
+        "name": "Meru",
+        "logo": "../sponsors/gold/meru.png",
+        "slogan": "",
+        "description": "",
+        "features": [],
+        "badge": "Gold Sponsor",
+        "type": "main"
+      },
+      {
+        "name": "Base",
+        "logo": "../sponsors/gold/base.png",
+        "slogan": "",
+        "description": "",
+        "features": [],
+        "badge": "Gold Sponsor",
+        "type": "main"
+      },
+            {
+              "name": "Finance",
+              "logo": "../sponsors/gold/Finance.png",
+              "slogan": "",
+              "description": "",
+              "features": [],
+              "badge": "Gold Sponsor",
+              "type": "main"
+            }
+    ],
+    "gold": [
+    ],
+    "silver": [
+    ]
+  }
+}
