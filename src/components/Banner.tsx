@@ -294,6 +294,16 @@ const Banner = () => {
       <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
         {/* Izquierda */}
         <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
+          {/* Logo centrado arriba del título (estilo imagen de referencia) */}
+          <div className="w-full flex justify-center mb-1 -mt-8 sm:-mt-10 lg:-mt-12">
+            <img
+              src="/logo/logo1.png"
+              alt="Logo Criptoconferencia"
+              className="w-14 sm:w-16 lg:w-20 object-contain"
+              loading="eager"
+            />
+          </div>
+
           <p className="text-[#8b8df2] text-xs sm:text-sm font-medium uppercase tracking-[0.15em] mb-2">
             El Evento cripto mas importante
           </p>

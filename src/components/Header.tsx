@@ -19,7 +19,6 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [creadoresDisabled, setCreadoresDisabled] = useState(false);
-  const [mobilePinned, setMobilePinned] = useState(false);
 
   useEffect(() => {
     try {
@@ -30,34 +29,7 @@ const Header = () => {
     }
   }, []);
 
-  // En móvil: al hacer scroll hacia abajo fijar el header arriba
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const isMobile = () => window.innerWidth < 768;
-
-    const onScroll = () => {
-      if (!isMobile()) return;
-      const threshold = 20;
-      if (window.scrollY > threshold) {
-        setMobilePinned(true);
-      } else {
-        setMobilePinned(false);
-      }
-    };
-
-    const onResize = () => {
-      if (!isMobile()) setMobilePinned(false);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
+  // El header móvil será siempre estático en la parte inferior
 
   const handleNav = (path: string) => {
     if (path.startsWith("#")) {
@@ -197,14 +169,10 @@ const Header = () => {
 
       {/* Menú Móvil Mejorado - posición inferior al inicio, se fija arriba al hacer scroll */}
       <nav
-        className={`md:hidden z-50 ${
-          mobilePinned
-            ? "fixed top-0 left-0 right-0 w-full bg-[#141427]/95 backdrop-blur-xl border-b border-[#1753e2]/20 shadow-lg rounded-none"
-            : "fixed bottom-4 left-1/2 transform -translate-x-1/2 w-[calc(100%-2rem)] max-w-md bg-[#141427]/95 backdrop-blur-xl border border-[#1753e2]/20 rounded-2xl shadow-2xl"
-        } flex justify-between items-center p-2`}
+        className="md:hidden z-50 fixed bottom-0 left-0 right-0 w-full bg-[#0b0b12] border-t border-[#373C84]/20 rounded-none flex justify-between items-center p-2"
         style={{
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
+          backdropFilter: "blur(6px)",
+          WebkitBackdropFilter: "blur(6px)",
         }}
       >
         {menuItems.map(({ label, path, icon, subItems }, idx) => {
@@ -216,12 +184,7 @@ const Header = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="flex flex-col items-center relative flex-1 min-w-0 px-1 py-2 active:scale-95"
             >
-              {/* Línea inferior activa en móvil */}
-              <div
-                className={`absolute -top-1 w-6 h-0.5 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full transition-all duration-300 ${
-                  isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
-                }`}
-              ></div>
+              {/* barra superior removida */}
 
               <div
                 className={`relative p-2 rounded-xl ${
@@ -262,12 +225,7 @@ const Header = () => {
               }}
               className="flex flex-col items-center relative flex-1 min-w-0 px-1 py-2 active:scale-95"
             >
-              {/* Línea inferior activa en móvil */}
-              <div
-                className={`absolute -top-1 w-6 h-0.5 bg-gradient-to-r from-[#1753e2] to-[#6769ac] rounded-full transition-all duration-300 ${
-                  isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
-                }`}
-              ></div>
+              {/* barra superior removida */}
 
               <div
                 className={`relative p-2 rounded-xl ${
@@ -294,8 +252,7 @@ const Header = () => {
         })}
       </nav>
 
-      {/* Espaciador para cuando el header móvil se fija arriba */}
-      <div className={`md:hidden ${mobilePinned ? "h-20" : "h-0"}`}></div>
+      {/* Espaciador removido a petición del usuario */}
       {/* Drawer Submenú Móvil */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 bg-black/60 z-40 flex justify-end md:hidden">
