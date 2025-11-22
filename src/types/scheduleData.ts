@@ -1,4 +1,3 @@
-// src/data/types/scheduleData.ts
 export interface Activity {
   time: string;
   category: string;
@@ -8,10 +7,15 @@ export interface Activity {
   icon: string;
 }
 
+export interface ScheduleActivities {
+  mainHall: Activity[];
+  workshopHall: Activity[];
+}
+
 export interface ScheduleDay {
   day: string;
   date: string;
-  activities: Activity[];
+  activities: ScheduleActivities;
 }
 
 export interface ScheduleData {

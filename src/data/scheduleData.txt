@@ -1,0 +1,186 @@
+{
+  "schedule": [
+    {
+      "day": "VIERNES 6 DE DICIEMBRE 2025",
+      "date": "",
+      "activities": {
+        "mainHall": [
+          {
+            "time": "08:30",
+            "category": "Registro",
+            "title": "Acreditaciones",
+            "type": "Registro",
+            "icon": "bx bx-user-check"
+          },
+          {
+            "time": "09:00",
+            "category": "Inauguración",
+            "title": "Ceremonia de apertura",
+            "speaker": "Abg Alison Berbetty",
+            "type": "Inauguración",
+            "icon": "bx bx-microphone"
+          },
+          {
+            "time": "09:10",
+            "category": "Conferencia",
+            "title": "La importancia de bitcoin y su adopción en empresas",
+            "speaker": "Leopoldo Bebchuk - Strategy.com",
+            "type": "Conferencia",
+            "icon": "bx bx-trending-up"
+          },
+          {
+            "time": "09:40",
+            "category": "Conferencia",
+            "title": "¿Qué oportunidades hay en el mercado cripto?",
+            "speaker": "Criptopepe1",
+            "type": "Conferencia",
+            "icon": "bx bx-coin"
+          },
+          {
+            "time": "10:10",
+            "category": "Conferencia",
+            "title": "Charla de Base",
+            "speaker": "Representante de Base",
+            "type": "Conferencia",
+            "icon": "bx bx-chip"
+          },
+          {
+            "time": "10:40",
+            "category": "Conferencia",
+            "title": "Conferencia internacional",
+            "speaker": "Expositor internacional ",
+            "type": "Conferencia",
+            "icon": "bx bx-globe"
+          },
+          {
+            "time": "11:10",
+            "category": "Conferencia",
+            "title": "Charla de Exchange global",
+            "speaker": "Exchange global a confirmar",
+            "type": "Conferencia",
+            "icon": "bx bx-transfer"
+          },
+          {
+            "time": "11:40",
+            "category": "Panel",
+            "title": "Panel de cámaras blockchain y actores importantes",
+            "speaker": "",
+            "type": "Panel",
+            "icon": "bx bx-group"
+          },
+          {
+            "time": "12:10",
+            "category": "Break",
+            "title": "Almuerzo",
+            "type": "Break",
+            "icon": "bx bx-food-tag"
+          },
+          {
+            "time": "13:30",
+            "category": "Conferencia",
+            "title": "Finanzas Descentralizadas",
+            "speaker": "Vaquita Protocol",
+            "type": "Conferencia",
+            "icon": "bx bx-wallet"
+          },
+          {
+            "time": "13:50",
+            "category": "Conferencia",
+            "title": "Charla con invitados locales",
+            "speaker": "Invitados locales a confirmar",
+            "type": "Conferencia",
+            "icon": "bx bx-user-voice"
+          },
+          {
+            "time": "14:20",
+            "category": "Conferencia",
+            "title": "Conferencia internacional",
+            "speaker": "Speaker internacional a confirmar",
+            "type": "Conferencia",
+            "icon": "bx bx-globe"
+          },
+          {
+            "time": "14:50",
+            "category": "Conferencia",
+            "title": "Análisis on chain y del mercado cripto",
+            "speaker": "",
+            "type": "Conferencia",
+            "icon": "bx bx-analyse"
+          },
+          {
+            "time": "15:00",
+            "category": "Networking",
+            "title": "Bloque abierto: Lanzamientos de exchanges, wallets, comunidades y expositores",
+            "type": "Networking",
+            "icon": "bx bx-rocket"
+          },
+          {
+            "time": "20:00",
+            "category": "Clausura",
+            "title": "Cierre del evento principal",
+            "type": "Clausura",
+            "icon": "bx bx-flag"
+          },
+          {
+            "time": "22:00",
+            "category": "Social",
+            "title": "CriptoFiesta de cierre (Solo VIP)",
+            "speaker": "Lugar a confirmar",
+            "type": "Social",
+            "icon": "bx bx-party"
+          }
+        ],
+        "workshopHall": [
+          {
+            "time": "10:30",
+            "category": "Taller",
+            "title": "Taller práctico de trading cripto",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-line-chart"
+          },
+          {
+            "time": "11:30",
+            "category": "Taller",
+            "title": "Taller práctico de inversiones y gestión de riesgo",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-shield-alt"
+          },
+          {
+            "time": "14:00",
+            "category": "Taller",
+            "title": "Taller práctico de billeteras de autocustodia, frías y calientes",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-wallet-alt"
+          },
+          {
+            "time": "15:00",
+            "category": "Taller",
+            "title": "Cómo conseguir empleo en empresas cripto y proyectos web3",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-briefcase-alt"
+          },
+          {
+            "time": "16:00",
+            "category": "Taller",
+            "title": "Taller de tokenización y trazabilidad",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-package"
+          },
+          {
+            "time": "17:00",
+            "category": "Taller",
+            "title": "Taller de P2P y cómo ser librecambista digital",
+            "speaker": "",
+            "type": "Taller",
+            "icon": "bx bx-money"
+          }
+        ]
+      }
+    }
+  ]
+}

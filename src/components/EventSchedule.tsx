@@ -4,11 +4,9 @@ import scheduleData from "../data/scheduleData.json";
 
 const EventSchedule = () => {
   const currentSchedule: ScheduleDay = scheduleData.schedule[0];
-  const [activeSession, setActiveSession] = useState<"morning" | "afternoon">(
-    "morning",
-  );
+  const [activeSession, setActiveSession] = useState<"mainHall" | "workshopHall">("mainHall");
 
-  if (!currentSchedule) {
+  if (!currentSchedule || !currentSchedule.activities) {
     return (
       <section className="min-h-screen bg-[#17172D] text-white flex items-center justify-center">
         <div className="text-center">
@@ -23,18 +21,10 @@ const EventSchedule = () => {
     );
   }
 
-  const { activities } = currentSchedule; // Se removió 'date' ya que no se usa
+  const { activities } = currentSchedule;
 
-  // Dividir actividades en mañana y tarde
-  const morningActivities = activities.filter((activity) => {
-    const hour = parseInt(activity.time.split(":")[0]);
-    return hour < 17;
-  });
-
-  const afternoonActivities = activities.filter((activity) => {
-    const hour = parseInt(activity.time.split(":")[0]);
-    return hour >= 17;
-  });
+  // Obtener actividades según la sala seleccionada
+  const currentActivities = activities[activeSession] || [];
 
   // SVG de elementos cripto
   const CryptoBackground = () => (
@@ -164,29 +154,29 @@ const EventSchedule = () => {
     </div>
   );
 
-  // Componente para el selector de sesiones (botones)
-  const SessionSelector = () => (
+  // Componente para el selector de salas
+  const RoomSelector = () => (
     <div className="flex justify-center mb-6">
       <div className="bg-[#141427] rounded-xl p-1 flex border border-[#373C84]">
         <button
-          onClick={() => setActiveSession("morning")}
+          onClick={() => setActiveSession("mainHall")}
           className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
-            activeSession === "morning"
+            activeSession === "mainHall"
               ? "bg-[#1753e2] text-white shadow-lg"
               : "text-[#6769ac] hover:text-white"
           }`}
         >
-          Sala principal
+          Sala Principal
         </button>
         <button
-          onClick={() => setActiveSession("afternoon")}
+          onClick={() => setActiveSession("workshopHall")}
           className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1753e2] focus:ring-opacity-50 ${
-            activeSession === "afternoon"
+            activeSession === "workshopHall"
               ? "bg-[#1753e2] text-white shadow-lg"
               : "text-[#6769ac] hover:text-white"
           }`}
         >
-          Sala de talleres
+          Sala de Talleres
         </button>
       </div>
     </div>
@@ -199,14 +189,9 @@ const EventSchedule = () => {
     >
       <CryptoBackground />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          {/* <div className="inline-flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div> */}
-
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Cronograma del Evento
           </h2>
@@ -214,57 +199,24 @@ const EventSchedule = () => {
           <div className="flex items-center justify-center gap-4 text-sm text-[#6769ac]">
             <div className="flex items-center gap-1">
               <i className="bx bx-calendar text-xs"></i>
-              <span> 6 de diciembre 2025 </span>
+              <span>6 de diciembre 2025</span>
             </div>
             <div className="w-1 h-1 bg-[#ecf0fa] rounded-full"></div>
             <div className="flex items-center gap-1">
               <i className="bx bx-time text-xs"></i>
-              <span>14:30 - 20:00</span>
+              <span>08:30 - 22:00</span>
             </div>
           </div>
         </div>
 
-        {/* Selector de sesiones */}
-        <SessionSelector />
+        {/* Selector de salas */}
+        <RoomSelector />
 
-        {/* Vista de escritorio - dos columnas */}
-        <div className="hidden lg:grid grid-cols-2 gap-4">
-          {/* Columna izquierda - Mañana */}
-          <div className="flex-1">
-            <div className="space-y-3 lg:pr-4">
-              {morningActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} />
-              ))}
-            </div>
-          </div>
-
-          {/* Columna derecha - Tarde */}
-          <div className="flex-1">
-            <div className="space-y-3 lg:pl-4">
-              {afternoonActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Vista móvil - una columna con selector */}
-        <div className="lg:hidden">
-          {activeSession === "morning" && (
-            <div className="space-y-3">
-              {morningActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} />
-              ))}
-            </div>
-          )}
-
-          {activeSession === "afternoon" && (
-            <div className="space-y-3">
-              {afternoonActivities.map((activity, idx) => (
-                <ActivityItem key={idx} activity={activity} />
-              ))}
-            </div>
-          )}
+        {/* Actividades de la sala seleccionada */}
+        <div className="space-y-3">
+          {currentActivities.map((activity, idx) => (
+            <ActivityItem key={idx} activity={activity} />
+          ))}
         </div>
 
         {/* Footer */}
@@ -272,15 +224,15 @@ const EventSchedule = () => {
           <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-[#1753e2] rounded-full flex-shrink-0"></div>
-              <span className="text-white">Oportunidades laborales</span>
+              <span className="text-white">Conferencias</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-[#444484] rounded-full flex-shrink-0"></div>
-              <span className="text-white">Networking</span>
+              <span className="text-white">Talleres Prácticos</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-[#150d77] rounded-full flex-shrink-0"></div>
-              <span className="text-white">Inauguración</span>
+              <span className="text-white">Networking</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-[#373C84] rounded-full flex-shrink-0"></div>
