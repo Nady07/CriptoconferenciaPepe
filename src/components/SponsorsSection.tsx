@@ -73,14 +73,6 @@ const SponsorsSection = () => {
       <div className="max-w-7xl mx-auto">
         {/* Título */}
         <div className="text-center mb-2 lg:mb-6 relative overflow-visible">
-          {/* decorative dots centered above title (absolute, no layout space) */}
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 -top-3 transform -translate-x-1/2 z-20 flex items-center gap-2 pointer-events-none"
-          >
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF] drop-shadow-lg mb-2">
             Nuestros Sponsors
           </h2>

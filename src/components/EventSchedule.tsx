@@ -202,10 +202,10 @@ const EventSchedule = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-3">
+          {/* <div className="inline-flex items-center gap-2 mb-3">
             <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
             <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
+          </div> */}
 
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Cronograma del Evento
