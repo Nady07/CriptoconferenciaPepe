@@ -83,10 +83,7 @@ const OrganizersSection = () => {
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Título Principal */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
+          {/* puntos decorativos eliminados */}
 
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
             {organizadores.titulo}

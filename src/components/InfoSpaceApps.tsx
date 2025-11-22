@@ -2,15 +2,7 @@ const InfoCriptoEvent = () => {
   return (
     <section className="py-4 px-3 sm:px-6 bg-[#111122] text-white relative overflow-visible">
       <div className="max-w-6xl mx-auto relative overflow-visible">
-        {/* decorative dots centered above the text block (absolute, no layout space) */}
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 -top-3 transform -translate-x-1/2 z-20 flex items-center gap-2 pointer-events-none"
-        >
-          <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-          <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-        </div>
-        {/* Header (decorative dots removed) */}
+        {/* puntos decorativos eliminados */}
 
         {/* Contenido: resalte sin fondo; ancho limitado y espaciado superior/inferior balanceado */}
         <div className="relative mt-3">

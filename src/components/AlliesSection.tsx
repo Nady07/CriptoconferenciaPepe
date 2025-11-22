@@ -56,13 +56,7 @@ const AlliesSection = () => {
     <section className="w-full bg-gradient-to-br from-[#111122] to-[#222244] py-3 px-2 text-white overflow-hidden">
       <div className="max-w-6xl mx-auto text-center mb-3">
         <div className="max-w-6xl mx-auto text-center mb-4 sm:mb-6 relative overflow-visible">
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 -top-3 transform -translate-x-1/2 z-20 flex items-center gap-2 pointer-events-none"
-          >
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
+          {/* puntos decorativos eliminados por solicitud del usuario */}
           <h2 className="text-2xl sm:text-3xl font-bold text-center mt-4 mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Nuestros Aliados
           </h2>

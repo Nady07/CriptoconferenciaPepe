@@ -39,10 +39,7 @@ const SectionSponsor = () => {
       <div className="max-w-3xl mx-auto relative z-10">
         {/* Título Principal más compacto */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-1 mb-3">
-            <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
+          {/* puntos decorativos eliminados */}
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Prepárate para el Evento
           </h2>

@@ -267,11 +267,11 @@ const Banner = () => {
   }, []);
 
   return ( //aqui se cambia el tamaño de la pantalla del celular
-    <section className="relative flex items-center lg:items-start justify-center min-h-[82vh] lg:min-h-screen px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
+    <section className="relative flex items-center justify-center min-h-[82vh] px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-12 overflow-hidden bg-[#111122]">
       {/* Video de fondo */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-50"
+        className="absolute inset-0 w-full h-full object-cover z-0 opacity-50"
         muted
         loop
         playsInline
@@ -291,11 +291,11 @@ const Banner = () => {
       <BlockchainSVG />
 
       {/* Contenido */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 mt-12 md:mt-16 lg:mt-20">
         {/* Izquierda */}
-        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4 lg:pl-8">
+        <div className="lg:w-2/3 text-center lg:text-left p-2 lg:p-4">
           {/* Logo centrado y responsive */}
-          <div className="w-full flex justify-center mb-4 -mt-4 sm:-mt-6 md:-mt-8 lg:-mt-6">
+          <div className="w-full flex justify-center mb-4 -mt-4 sm:-mt-6 md:-mt-8 lg:mt-0">
             <img
               src="/logo/logo.png"
               alt="Logo Criptoconferencia"
