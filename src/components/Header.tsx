@@ -24,12 +24,10 @@ const Header = () => {
     try {
       const stored = localStorage.getItem("creadores_disabled");
       setCreadoresDisabled(stored === "true");
-    } catch (e) {
-      // ignore localStorage errors
+    } catch (error) {
+      console.warn("No se pudo acceder a localStorage:", error);
     }
   }, []);
-
-  // El header móvil será siempre estático en la parte inferior
 
   const handleNav = (path: string) => {
     if (path.startsWith("#")) {
@@ -59,6 +57,17 @@ const Header = () => {
     }
   };
 
+  const handleCreadoresClick = () => {
+    if (!creadoresDisabled) {
+      try {
+        localStorage.setItem("creadores_disabled", "true");
+        setCreadoresDisabled(true);
+      } catch (error) {
+        console.warn("No se pudo guardar en localStorage:", error);
+      }
+    }
+  };
+
   return (
     <>
       {/* Menú Desktop */}
@@ -79,7 +88,7 @@ const Header = () => {
                 <img
                   src="logo/logo.png"
                   alt="Logo Criptoconferencia"
-                  className="w-25 h-14 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(23,83,226,0.4)]"
+                  className="w-30 h-12 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(23,83,226,0.4)]"
                 />
               </div>
             </div>
@@ -99,14 +108,7 @@ const Header = () => {
               <button
                 onClick={() => {
                   if (label === "Creadores") {
-                    // Al hacer clic, bloquear el botón (persistente)
-                    if (!creadoresDisabled) {
-                      try {
-                        localStorage.setItem("creadores_disabled", "true");
-                      } catch (e) {}
-                      setCreadoresDisabled(true);
-                    }
-                    // no navegar ni abrir submenus
+                    handleCreadoresClick();
                     return;
                   }
                   handleMenuClick(path, !!subItems);
@@ -216,7 +218,9 @@ const Header = () => {
                   if (!creadoresDisabled) {
                     try {
                       localStorage.setItem("creadores_disabled", "true");
-                    } catch (e) {}
+                    } catch (error) {
+                      console.warn("No se pudo guardar en localStorage:", error);
+                    }
                     setCreadoresDisabled(true);
                   }
                   return;
