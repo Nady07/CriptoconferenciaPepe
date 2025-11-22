@@ -31,13 +31,13 @@ const WhyParticipateCripto = () => {
         {/* Header */}
         <div className="text-center mb-4 relative overflow-visible">
           {/* decorative dots (absolute, no layout space) */}
-          <div
+          {/* <div
             aria-hidden="true"
             className="absolute left-1/2 -top-3 transform -translate-x-1/2 z-20 flex items-center gap-2 pointer-events-none"
           >
             <div className="w-2 h-2 bg-[#1753e2] rounded-full animate-pulse"></div>
             <div className="w-2 h-2 bg-[#6769ac] rounded-full animate-pulse"></div>
-          </div>
+          </div> */}
 
           <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">
             {reasonsToParticipate.titulo}
