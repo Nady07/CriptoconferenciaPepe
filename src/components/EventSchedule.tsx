@@ -23,8 +23,9 @@ const EventSchedule = () => {
 
   const { activities } = currentSchedule;
 
-  // Obtener actividades según la sala seleccionada
-  const currentActivities = activities[activeSession] || [];
+  // Obtener actividades de ambas salas
+  const mainHallActivities = activities.mainHall || [];
+  const workshopHallActivities = activities.workshopHall || [];
 
   // SVG de elementos cripto
   const CryptoBackground = () => (
@@ -154,9 +155,9 @@ const EventSchedule = () => {
     </div>
   );
 
-  // Componente para el selector de salas
+  // Componente para el selector de salas (solo móvil)
   const RoomSelector = () => (
-    <div className="flex justify-center mb-6">
+    <div className="flex justify-center mb-6 lg:hidden">
       <div className="bg-[#141427] rounded-xl p-1 flex border border-[#373C84]">
         <button
           onClick={() => setActiveSession("mainHall")}
@@ -189,7 +190,7 @@ const EventSchedule = () => {
     >
       <CryptoBackground />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
@@ -209,14 +210,63 @@ const EventSchedule = () => {
           </div>
         </div>
 
-        {/* Selector de salas */}
+        {/* Selector de salas (solo móvil) */}
         <RoomSelector />
 
-        {/* Actividades de la sala seleccionada */}
-        <div className="space-y-3">
-          {currentActivities.map((activity, idx) => (
-            <ActivityItem key={idx} activity={activity} />
-          ))}
+        {/* Vista de escritorio - dos columnas */}
+        <div className="hidden lg:grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Columna izquierda - Sala Principal */}
+          <div className="flex-1">
+            <div className="text-center mb-4">
+              <h3 className="text-xl font-bold text-white mb-2">Sala Principal</h3>
+              <p className="text-[#6769ac] text-sm">Conferencias, paneles y charlas principales</p>
+            </div>
+            <div className="space-y-3">
+              {mainHallActivities.map((activity, idx) => (
+                <ActivityItem key={idx} activity={activity} />
+              ))}
+            </div>
+          </div>
+
+          {/* Columna derecha - Sala de Talleres */}
+          <div className="flex-1">
+            <div className="text-center mb-4">
+              <h3 className="text-xl font-bold text-white mb-2">Sala de Talleres</h3>
+              <p className="text-[#6769ac] text-sm">Talleres prácticos y sesiones interactivas</p>
+            </div>
+            <div className="space-y-3">
+              {workshopHallActivities.map((activity, idx) => (
+                <ActivityItem key={idx} activity={activity} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Vista móvil - una columna con selector */}
+        <div className="lg:hidden">
+          {activeSession === "mainHall" && (
+            <div className="space-y-3">
+              <div className="text-center mb-4">
+                <h3 className="text-xl font-bold text-white mb-2">Sala Principal</h3>
+                <p className="text-[#6769ac] text-sm">Conferencias, paneles y charlas principales</p>
+              </div>
+              {mainHallActivities.map((activity, idx) => (
+                <ActivityItem key={idx} activity={activity} />
+              ))}
+            </div>
+          )}
+
+          {activeSession === "workshopHall" && (
+            <div className="space-y-3">
+              <div className="text-center mb-4">
+                <h3 className="text-xl font-bold text-white mb-2">Sala de Talleres</h3>
+                <p className="text-[#6769ac] text-sm">Talleres prácticos y sesiones interactivas</p>
+              </div>
+              {workshopHallActivities.map((activity, idx) => (
+                <ActivityItem key={idx} activity={activity} />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Footer */}
