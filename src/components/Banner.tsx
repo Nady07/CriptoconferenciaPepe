@@ -189,8 +189,7 @@ const Stars = () => {
 const stats = [
   { number: "+3000", label: "Asistentes" },
   { number: "+40", label: "Expositores" },
-  { number: "+50", label: "Empresas" },
-  { number: "+50", label: "Sponsors" },
+  { number: "+50", label: "Empresas y Sponsors" },
 ];
 
 const StatsCarousel = () => {

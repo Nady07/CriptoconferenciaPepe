@@ -9,99 +9,89 @@ const SponsorsSection = () => {
   const hasGoldSponsors = sponsors.gold.length > 0;
   const hasSilverSponsors = sponsors.silver.length > 0;
 
-  // Determinar grid columns basado en cantidad de sponsors
-  const getMainSponsorGrid = () => {
-    const count = sponsors.main.length;
-    if (count === 1) return "grid-cols-1 max-w-5xl";
-    if (count === 2) return "grid-cols-2 lg:grid-cols-2 gap-2 max-w-6xl";
-    return "grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 max-w-7xl";
-  };
-
-  const getGoldSponsorGrid = () => {
-    const count = sponsors.gold.length;
-    if (count === 1) return "grid-cols-1 max-w-md";
-    if (count === 2) return "grid-cols-2 md:grid-cols-2 gap-2 max-w-4xl";
-    return "grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 max-w-4xl";
-  };
-
-  const getSilverSponsorGrid = () => {
-    const count = sponsors.silver.length;
-    if (count <= 2) return "grid-cols-2 gap-2 max-w-md";
-    if (count <= 4) return "grid-cols-2 sm:grid-cols-3 gap-2 max-w-2xl";
-    if (count <= 6) return "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-w-3xl";
-    return "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-w-5xl";
-  };
-
   // Componente para Main Sponsor
   const MainSponsorCard = ({ sponsor }: { sponsor: Sponsor }) => {
-    // Antes detectábamos Meru para render SVG; ahora siempre mostramos la imagen.
-    // Mantener la variable comentada por si se reutiliza más adelante.
-    // const isMeru = sponsor.logo && sponsor.logo.toLowerCase().includes("meru");
-
     const badgeStyle: React.CSSProperties = {
       background: "linear-gradient(90deg,#FFD54A,#FFB300)",
       boxShadow: "0 6px 18px rgba(255,197,0,0.18), 0 0 28px rgba(255,197,0,0.10)",
     };
 
-    const cardBase = (
-      <div className="inline-block p-0 transition-all duration-300 overflow-visible relative" style={{borderRadius: '12px'}}>
-        {/* Badge positioned absolutely so it doesn't affect card height */}
-        <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-10">
-          <span style={badgeStyle} className="inline-block text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full">
+    return (
+      <div className="group relative p-4 transition-all duration-500 hover:scale-105 hover:rotate-1">
+        {/* Badge con mejor posicionamiento para móvil */}
+        <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-20">
+          <span 
+            style={badgeStyle} 
+            className="inline-block text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap"
+          >
             {sponsor.badge}
           </span>
         </div>
 
+        {/* Card container con mejor responsive */}
         <div className="flex items-center justify-center">
-          {/* Logo area: fixed responsive box so all logos share the same visual size */}
           <div
-            className="inline-block overflow-hidden"
+            className="relative overflow-hidden bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 backdrop-blur-sm"
             style={{
               border: '1px solid #FFD54A',
-              padding: 6,
-              borderRadius: 10,
-              boxShadow: '0 4px 10px rgba(255,213,74,0.20), 0 0 18px rgba(255,197,0,0.22), 0 0 36px rgba(255,197,0,0.14)'
-            }}>
-            <div className="w-36 h-36 sm:w-44 sm:h-44 lg:w-56 lg:h-56 flex items-center justify-center">
+              padding: '12px',
+              borderRadius: '16px',
+              boxShadow: '0 8px 32px rgba(255,213,74,0.25), 0 0 24px rgba(255,197,0,0.15), 0 0 48px rgba(255,197,0,0.08)'
+            }}
+          >
+            {/* Efecto de brillo al hover */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-400/10 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+            
+            <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 flex items-center justify-center p-2 relative z-10">
               <img
                 src={sponsor.logo}
-                alt={sponsor.name || 'Meru'}
-                className="w-full h-full object-contain"
-                style={{filter: 'contrast(1.2) saturate(1.06) brightness(1.02)'}}
+                alt={sponsor.name || 'Sponsor'}
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                style={{ filter: 'contrast(1.2) saturate(1.06) brightness(1.02)' }}
               />
             </div>
           </div>
         </div>
       </div>
     );
-
-    return cardBase;
   };
 
   // Componente para Gold Sponsor
   const GoldSponsorCard = ({ sponsor }: { sponsor: Sponsor }) => (
-    <div className="inline-block p-0 text-center transition-all duration-300 shadow-md overflow-visible relative" style={{borderRadius: '12px'}}>
-      {/* Badge absolute */}
-      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-10">
-        <span style={{background: 'transparent', border: '1px solid #FFD54A', color: '#FFD54A', boxShadow: '0 4px 8px rgba(255,213,74,0.06)', borderRadius: '9999px'}} className="inline-block text-[10px] font-bold px-2 py-1">
+    <div className="group relative p-3 transition-all duration-500 hover:scale-105">
+      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-20">
+        <span 
+          style={{ 
+            background: 'rgba(255, 213, 74, 0.15)', 
+            border: '1px solid #FFD54A', 
+            color: '#FFD54A', 
+            backdropFilter: 'blur(10px)',
+            boxShadow: '0 4px 20px rgba(255,213,74,0.15)',
+            borderRadius: '9999px'
+          }} 
+          className="inline-block text-xs font-bold px-3 py-1.5"
+        >
           {sponsor.badge}
         </span>
       </div>
 
       <div
-        className="inline-block overflow-hidden"
+        className="relative overflow-hidden bg-gradient-to-br from-yellow-500/5 to-yellow-600/5 backdrop-blur-sm"
         style={{
           border: '1px solid #FFD54A',
-          padding: 6,
-          borderRadius: 10,
-          boxShadow: '0 4px 10px rgba(255,213,74,0.20), 0 0 18px rgba(255,197,0,0.22), 0 0 36px rgba(255,197,0,0.14)'
-        }}>
-        <div className="w-36 h-36 sm:w-44 sm:h-44 lg:w-56 lg:h-56 flex items-center justify-center">
+          padding: '10px',
+          borderRadius: '14px',
+          boxShadow: '0 6px 24px rgba(255,213,74,0.2), 0 0 16px rgba(255,197,0,0.15)'
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-400/5 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+        
+        <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 flex items-center justify-center p-2 relative z-10">
           <img
             src={sponsor.logo}
             alt={sponsor.name}
-            className="w-full h-full object-contain"
-            style={{filter: 'contrast(1.18) saturate(1.06) brightness(1.03)'}}
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+            style={{ filter: 'contrast(1.18) saturate(1.06) brightness(1.03)' }}
           />
         </div>
       </div>
@@ -110,41 +100,54 @@ const SponsorsSection = () => {
 
   // Componente para Silver Sponsors
   const SilverSponsorCard = ({ sponsor }: { sponsor: Sponsor }) => (
-    <div className="inline-block p-0 text-center transition-all duration-300 shadow-sm hover:shadow-md overflow-visible relative" style={{borderRadius: '12px'}}>
-      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-10">
-        <span style={{background: 'linear-gradient(90deg,#9ca3b3,#6b7280)', boxShadow: '0 6px 12px rgba(0,0,0,0.2)'}} className="inline-block text-white text-[9px] font-bold px-2 py-1 rounded-full">
+    <div className="group relative p-2 transition-all duration-500 hover:scale-105">
+      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-20">
+        <span 
+          style={{ 
+            background: 'linear-gradient(90deg,#9ca3b3,#6b7280)', 
+            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+            backdropFilter: 'blur(10px)'
+          }} 
+          className="inline-block text-white text-xs font-bold px-2.5 py-1 rounded-full"
+        >
           {sponsor.badge}
         </span>
       </div>
 
       <div
-        className="inline-block overflow-hidden"
+        className="relative overflow-hidden bg-gradient-to-br from-gray-500/5 to-gray-600/5 backdrop-blur-sm"
         style={{
           border: '1px solid #FFD54A',
-          padding: 6,
-          borderRadius: 8,
-          boxShadow: '0 4px 10px rgba(255,213,74,0.16), 0 0 14px rgba(255,197,0,0.18), 0 0 28px rgba(255,197,0,0.12)'
-        }}>
-        <div className="w-36 h-36 sm:w-40 sm:h-40 lg:w-54 lg:h-54 flex items-center justify-center">
+          padding: '8px',
+          borderRadius: '12px',
+          boxShadow: '0 4px 20px rgba(255,213,74,0.12), 0 0 12px rgba(255,197,0,0.1)'
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-400/5 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+        
+        <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 flex items-center justify-center p-1 relative z-10">
           <img
             src={sponsor.logo}
             alt={sponsor.name}
-            className="w-full h-full object-contain"
-            style={{filter: 'contrast(1.12) saturate(1.03)'}}
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+            style={{ filter: 'contrast(1.12) saturate(1.03)' }}
           />
         </div>
       </div>
     </div>
   );
 
-  // Si no hay sponsors en absoluto
+  // Si no hay sponsors
   if (!hasMainSponsors && !hasGoldSponsors && !hasSilverSponsors) {
     return (
-      <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] py-12 px-4 text-white">
+      <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] py-16 px-4 text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">Nuestros Sponsors</h2>
-          <p className="text-[#6769ac] mb-6">Próximamente anunciaremos nuestros sponsors</p>
-          <button className="bg-[#1753e2] hover:bg-[#1348c7] text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
+            Nuestros Sponsors
+          </h2>
+          
+          <p className="text-[#6769ac] mb-8 text-lg">Próximamente anunciaremos nuestros sponsors</p>
+          <button className="bg-gradient-to-r from-[#1753e2] to-[#1348c7] hover:from-[#1348c7] hover:to-[#0f3cb0] text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
             Ser Sponsor
           </button>
         </div>
@@ -153,31 +156,40 @@ const SponsorsSection = () => {
   }
 
   return (
-    <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] pt-8 lg:pt-12 pb-4 lg:pb-6 px-4 lg:px-8 text-white overflow-visible relative">
-      <div className="max-w-7xl mx-auto">
-        {/* Título */}
-        <div className="text-center mb-1 lg:mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF] drop-shadow-lg mb-8">
+    <section className="w-full bg-gradient-to-br from-[#222244] via-[#1a1a33] to-[#111122] pt-12 lg:pt-16 pb-8 lg:pb-12 px-4 lg:px-8 text-white relative overflow-hidden">
+      {/* Efectos de fondo elegantes */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/5 to-blue-900/10" />
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-yellow-400/3 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-400/3 rounded-full blur-3xl" />
+      
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Título mejorado */}
+        <div className="text-center mb-14 lg:mb-20">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 sm:mb-6 text-[#FFFFFF] drop-shadow-lg">
             Nuestros Sponsors
-          </h2>
+          </h2>      
         </div>
 
-        {/* Main Sponsors */}
+        {/* Main Sponsors - Layout mejorado para móvil */}
         {hasMainSponsors && (
-          <div className="mb-8">
-              <div className="flex flex-wrap mx-auto justify-center items-center" style={{gap: '8px'}}>
-                    {sponsors.main.map((sponsor, index) => (
-                      <MainSponsorCard key={index} sponsor={sponsor} />
-                    ))}
-                  </div>
+          <div className="mb-16 lg:mb-20">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-6 sm:gap-8 lg:gap-12">
+              {sponsors.main.map((sponsor, index) => (
+                <MainSponsorCard key={index} sponsor={sponsor} />
+              ))}
+            </div>
           </div>
         )}
 
         {/* Gold Sponsors */}
         {hasGoldSponsors && (
-          <div className="mb-10">
-            <h3 className="text-xl font-bold text-center text-white mb-6">Gold Sponsors</h3>
-            <div className="flex flex-wrap mx-auto justify-center items-center" style={{gap: '8px'}}>
+          <div className="mb-16 lg:mb-20">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-center mb-10">
+              <span className="bg-gradient-to-r from-yellow-400 to-yellow-200 bg-clip-text text-transparent">
+                Gold Sponsors
+              </span>
+            </h3>
+            <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-8 lg:gap-10">
               {sponsors.gold.map((sponsor, index) => (
                 <GoldSponsorCard key={index} sponsor={sponsor} />
               ))}
@@ -187,15 +199,20 @@ const SponsorsSection = () => {
 
         {/* Silver Sponsors */}
         {hasSilverSponsors && (
-          <div className="mb-8">
-            <h3 className="text-lg font-bold text-center text-white mb-6">Silver Sponsors</h3>
-            <div className="flex flex-wrap mx-auto justify-center items-center" style={{gap: '8px'}}>
+          <div className="mb-12 lg:mb-16">
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-center mb-8">
+              <span className="bg-gradient-to-r from-gray-300 to-gray-400 bg-clip-text text-transparent">
+                Silver Sponsors
+              </span>
+            </h3>
+            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-8">
               {sponsors.silver.map((sponsor, index) => (
                 <SilverSponsorCard key={index} sponsor={sponsor} />
               ))}
             </div>
           </div>
         )}
+
       </div>
     </section>
   );
