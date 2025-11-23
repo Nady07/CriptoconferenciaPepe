@@ -1,6 +1,6 @@
 // src/types/types.ts
 export interface Dev {
-  herramientas_tecnologias: any;
+  herramientas_tecnologias: string[];
   id: number;
   nombre_completo: string;
   correo_electronico: string;

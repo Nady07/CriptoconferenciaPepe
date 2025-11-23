@@ -5,7 +5,7 @@ import devsData from "../data/cv.json";
 import { Dev } from "../types/cv";
 
 const DetailPage = () => {
-  const [_, params] = useRoute<{ id: string }>("/dev/:id");
+  const [, params] = useRoute<{ id: string }>("/dev/:id");
   const [dev, setDev] = useState<Dev | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

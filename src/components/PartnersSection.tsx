@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 const Allies = [
   { name: "aeternam", logo: "../sponsors/aeternam.png" },
@@ -44,7 +44,7 @@ const AlliesSection = () => {
     };
   }, [isPaused, isDragging]);
 
-  const animate = (timestamp: number) => {
+  const animate = useCallback((timestamp: number) => {
     if (!scrollContainerRef.current || isPaused) {
       animationRef.current = requestAnimationFrame(animate);
       return;
@@ -73,7 +73,7 @@ const AlliesSection = () => {
     container.style.transform = `translateX(${scrollPositionRef.current}px)`;
 
     animationRef.current = requestAnimationFrame(animate);
-  };
+  }, [isPaused]);
 
   useEffect(() => {
     animationRef.current = requestAnimationFrame(animate);
@@ -82,7 +82,7 @@ const AlliesSection = () => {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [isPaused]);
+  }, [animate]);
 
   const handleMouseDown = () => {
     setIsDragging(true);

@@ -3,10 +3,11 @@ import { Speaker } from "../types/speakersData";
 import speakersData from "../data/speakersData.json";
 
 // Función para validar y convertir los datos del JSON
-const validateSpeaker = (data: any): Speaker => {
+const validateSpeaker = (data: Partial<Speaker>): Speaker => {
+  const safe = data as Speaker;
   return {
-    ...data,
-    tipoEvento: data.tipoEvento as
+    ...safe,
+    tipoEvento: safe.tipoEvento as
       | "Conferencia"
       | "Panel"
       | "Inauguración"
@@ -22,7 +23,7 @@ const SpeakersPage = () => {
 
   // Validar y convertir los speakers
   const validatedSpeakers: Speaker[] =
-    speakersData.speakers.map(validateSpeaker);
+    speakersData.speakers.map((s) => validateSpeaker(s as Partial<Speaker>));
 
   // Mostrar todos los speakers (filtro removido)
   const filteredSpeakers = validatedSpeakers;
