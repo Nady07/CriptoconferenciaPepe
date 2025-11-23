@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import DevList from "../components/DevList";
-import BannerImage from "../../public/mentores/banner.png"; // tu imagen espacial
+import BannerImage from "/mentores/banner.png?url"; // usar la URL pública (archivo en `public/mentores`)
 
 const MentorsPage = () => {
   const mentorsRef = useRef<HTMLDivElement>(null);
