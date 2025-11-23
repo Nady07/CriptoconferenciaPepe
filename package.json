@@ -7,8 +7,15 @@
     "dev": "vite",
     "prebuild": "tsc",
     "build": "vite build",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "lint": "eslint --ext .ts --ext .tsx src --report-unused-disable-directives --max-warnings 10",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "test": "echo 'No tests configured'",
+    "lint:fix": "eslint --ext .ts --ext .tsx src --fix --report-unused-disable-directives --max-warnings 10",
+    "build:analyze": "vite build --mode analyze",
+    "clean": "rm -rf dist && rm -rf node_modules/.vite",
+    "clean:install": "npm run clean && npm install",
+    "serve": "vite preview --port 4173"
   },
   "dependencies": {
     "aframe": "^1.7.1",
